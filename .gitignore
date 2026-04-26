@@ -1,0 +1,53 @@
+# Node
+node_modules/
+
+# Caches
+.cache/
+.tmp-*/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Hyperframes scratch renders
+renders/
+
+# Personal video content — source recordings, audio beds, finished reels.
+# This kit ships compositions + tooling, not the rendered videos.
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.mp3
+*.wav
+*.WAV
+
+# WIP project not ready to publish
+video-projects/kv-caching/
+
+# Local backup of prior git history (machine-only)
+.git-OLD-nate-history/
+
+# Credentials / machine-local
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# Local-only media stash (large raw recordings, source music)
+raw-media/
+
+# Playwright browser profiles
+.playwright-profile/
+
+# Frame-extraction scratch
+**/renders/frames/
+**/renders/frames-*/
+
+# Brainstorming mockups (visual companion)
+.superpowers/
+

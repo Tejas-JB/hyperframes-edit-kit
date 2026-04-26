@@ -1,0 +1,30 @@
+:root {
+  /* === AIS brand tokens (existing — do not remove, used by aisoc-*, golden-ratio-demo) === */
+  --ais-bg: #07121c;
+  --ais-surface: #0d2031;
+  --ais-surface-2: #195066;
+  --ais-border: #252d33;
+  --ais-accent: #37bdf8;
+  --ais-accent-glow: #0307ff;
+  --ais-warn: #f09025;
+  --ais-text: #ffffff;
+  --ais-text-dim: #96a2b6;
+
+  /* === Tejas personal-content tokens (warm monochrome + shadcn-modern) === */
+  --tejas-canvas:        #0a0a09;
+  --tejas-ink:           #0f0f0e;
+  --tejas-surface:       #18181b;
+  --tejas-border:        #27272a;
+  --tejas-border-strong: #3f3f46;
+  --tejas-muted:         #71717a;
+  --tejas-dim:           #a1a1aa;
+  --tejas-soft:          #d4d4d8;
+  --tejas-paper:         #fafaf6;
+  --tejas-paper-glow:    rgba(250, 250, 246, 0.08);
+
+  /* === Shared font families === */
+  --font-mono:           "Roboto Mono", ui-monospace, Menlo, monospace;   /* AIS */
+  --font-display:        "Montserrat", system-ui, sans-serif;             /* AIS */
+  --font-tejas-sans:     "Geist", "Inter", system-ui, sans-serif;
+  --font-tejas-mono:     "Geist Mono", "SF Mono", ui-monospace, monospace;
+}

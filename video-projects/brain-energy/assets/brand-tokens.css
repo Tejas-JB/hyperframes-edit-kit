@@ -1,0 +1,7 @@
+/* brain-energy project-local brand tokens.
+ * Imports the workspace-level --tejas-* ramp; no project-specific overrides.
+ * If future projects need color/typography overrides, they go here below the import. */
+
+@import url("../../../assets/brand-tokens.css");
+
+/* No overrides — brain-energy uses the warm-mono system as-is. */

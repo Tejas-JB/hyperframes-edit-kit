@@ -1,0 +1,293 @@
+<template id="overlay-template">
+  <div
+    data-composition-id="overlay"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="37.17"
+  >
+    <!-- Event #3 · 4.47 → 7.60 · Iconic metaphor: lightbulb + "20 W" (brain) -->
+    <div class="stat-bulb" id="stat-bulb">
+      <svg viewBox="0 0 100 100" class="bulb-svg" aria-hidden="true">
+        <path d="M50 10 C30 10 18 25 18 42 C18 54 25 62 32 68 L32 76 L68 76 L68 68 C75 62 82 54 82 42 C82 25 70 10 50 10 Z"/>
+        <path d="M38 82 L62 82"/>
+        <path d="M42 88 L58 88"/>
+        <path d="M42 35 L50 50 L58 35"/>
+        <path d="M50 50 L50 66"/>
+      </svg>
+      <div class="stat-bulb-figure">20<span class="stat-bulb-unit">W</span></div>
+      <div class="stat-bulb-label">BRAIN · AT REST</div>
+    </div>
+
+    <!-- Event #4 · 11.00 → 13.20 · Side-by-side comparison: 20 W × 1000 = 20 kW -->
+    <div class="stat-compare" id="stat-compare">
+      <div class="sc-card">
+        <div class="sc-label">BRAIN</div>
+        <div class="sc-big">20<span class="sc-unit">W</span></div>
+      </div>
+      <div class="sc-arrow">× 1000</div>
+      <div class="sc-card sc-hero">
+        <div class="sc-label">GPT-SCALE AI</div>
+        <div class="sc-big">20<span class="sc-unit">kW</span></div>
+      </div>
+    </div>
+
+    <!-- Event #6 · 22.24 → 24.40 · Editorial pullout: "BILLIONS" hero figure -->
+    <div class="stat-pullout" id="stat-pullout">
+      <div class="sp-label">// ON AI INFRA</div>
+      <div class="sp-value">BILLIONS</div>
+      <div class="sp-rule"></div>
+      <div class="sp-meta">of dollars, every year</div>
+    </div>
+
+    <style>
+      [data-composition-id="overlay"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        font-family: "Geist", "Inter", sans-serif;
+        /* Sub-comp sandboxing drops inherited :root vars — redeclare locally. */
+        --tejas-ink:           #0f0f0e;
+        --tejas-border-strong: #3f3f46;
+        --tejas-muted:         #71717a;
+        --tejas-dim:           #a1a1aa;
+        --tejas-paper:         #fafaf6;
+      }
+
+      /* === Event 3 · Lightbulb metaphor === */
+      [data-composition-id="overlay"] .stat-bulb {
+        position: absolute;
+        top: 180px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-12px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        opacity: 0;
+        will-change: opacity, transform;
+        background: rgba(10, 10, 9, 0.82);
+        backdrop-filter: blur(14px) saturate(1.1);
+        -webkit-backdrop-filter: blur(14px) saturate(1.1);
+        border: 1px solid rgba(250, 250, 246, 0.08);
+        border-radius: 20px;
+        padding: 32px 44px 28px;
+        box-shadow:
+          0 12px 36px rgba(0, 0, 0, 0.5),
+          inset 0 1px 0 rgba(250, 250, 246, 0.06);
+      }
+      [data-composition-id="overlay"] .bulb-svg {
+        width: 140px;
+        height: 140px;
+        fill: none;
+        stroke: var(--tejas-paper);
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.6));
+      }
+      [data-composition-id="overlay"] .bulb-svg path {
+        stroke-dasharray: 400;
+        stroke-dashoffset: 400;
+      }
+      [data-composition-id="overlay"] .stat-bulb-figure {
+        font-family: "Geist", sans-serif;
+        font-weight: 800;
+        font-size: 88px;
+        line-height: 1;
+        color: var(--tejas-paper);
+        letter-spacing: -0.04em;
+        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.7);
+      }
+      [data-composition-id="overlay"] .stat-bulb-unit {
+        font-family: "Geist Mono", monospace;
+        font-weight: 600;
+        font-size: 40px;
+        color: var(--tejas-dim);
+        margin-left: 4px;
+      }
+      [data-composition-id="overlay"] .stat-bulb-label {
+        font-family: "Geist Mono", monospace;
+        font-weight: 500;
+        font-size: 20px;
+        color: var(--tejas-muted);
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      /* === Event 4 · Side-by-side comparison === */
+      [data-composition-id="overlay"] .stat-compare {
+        position: absolute;
+        top: 200px;
+        left: 48px;
+        right: 48px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        opacity: 0;
+      }
+      [data-composition-id="overlay"] .sc-card {
+        flex: 1;
+        background: rgba(24, 24, 27, 0.78);
+        backdrop-filter: blur(14px) saturate(1.1);
+        -webkit-backdrop-filter: blur(14px) saturate(1.1);
+        border: 1px solid var(--tejas-border-strong);
+        border-radius: 12px;
+        padding: 22px 24px;
+        will-change: opacity, transform;
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      [data-composition-id="overlay"] .sc-card.sc-hero {
+        background: var(--tejas-paper);
+        border-color: var(--tejas-paper);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--tejas-paper);
+      }
+      [data-composition-id="overlay"] .sc-label {
+        font-family: "Geist Mono", monospace;
+        font-weight: 500;
+        font-size: 18px;
+        color: var(--tejas-muted);
+        letter-spacing: 0.20em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      [data-composition-id="overlay"] .sc-card.sc-hero .sc-label {
+        color: var(--tejas-ink);
+        opacity: 0.6;
+      }
+      [data-composition-id="overlay"] .sc-big {
+        font-family: "Geist", sans-serif;
+        font-weight: 800;
+        font-size: 82px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--tejas-paper);
+      }
+      [data-composition-id="overlay"] .sc-card.sc-hero .sc-big {
+        color: var(--tejas-ink);
+      }
+      [data-composition-id="overlay"] .sc-unit {
+        font-family: "Geist Mono", monospace;
+        font-weight: 600;
+        font-size: 40px;
+        color: var(--tejas-dim);
+        margin-left: 4px;
+      }
+      [data-composition-id="overlay"] .sc-card.sc-hero .sc-unit {
+        color: var(--tejas-ink);
+        opacity: 0.55;
+      }
+      [data-composition-id="overlay"] .sc-arrow {
+        font-family: "Geist Mono", monospace;
+        font-weight: 700;
+        font-size: 26px;
+        color: var(--tejas-paper);
+        letter-spacing: 0.02em;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        flex-shrink: 0;
+        opacity: 0;
+        transform: scale(0.7);
+        transform-origin: center center;
+        will-change: transform, opacity;
+      }
+
+      /* === Event 6 · Editorial pullout: BILLIONS === */
+      [data-composition-id="overlay"] .stat-pullout {
+        position: absolute;
+        top: 220px;
+        left: 56px;
+        right: 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        opacity: 0;
+        background: rgba(10, 10, 9, 0.80);
+        backdrop-filter: blur(14px) saturate(1.1);
+        -webkit-backdrop-filter: blur(14px) saturate(1.1);
+        border: 1px solid rgba(250, 250, 246, 0.08);
+        border-radius: 16px;
+        padding: 32px 36px 30px;
+        box-shadow:
+          0 12px 36px rgba(0, 0, 0, 0.5),
+          inset 0 1px 0 rgba(250, 250, 246, 0.06);
+      }
+      [data-composition-id="overlay"] .sp-label {
+        font-family: "Geist Mono", monospace;
+        font-weight: 500;
+        font-size: 22px;
+        color: var(--tejas-muted);
+        letter-spacing: 0.18em;
+      }
+      [data-composition-id="overlay"] .sp-value {
+        font-family: "Geist", sans-serif;
+        font-weight: 800;
+        font-size: 160px;
+        line-height: 0.92;
+        letter-spacing: -0.06em;
+        color: var(--tejas-paper);
+        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+      }
+      [data-composition-id="overlay"] .sp-rule {
+        height: 1.5px;
+        background: var(--tejas-border-strong);
+        width: 100%;
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+      [data-composition-id="overlay"] .sp-meta {
+        font-family: "Geist", sans-serif;
+        font-weight: 500;
+        font-size: 30px;
+        color: var(--tejas-dim);
+        letter-spacing: -0.01em;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const COMP_DURATION = 37.17;
+        const tl = gsap.timeline({ paused: true });
+        const scope = '[data-composition-id="overlay"] ';
+
+        // === Event #3 · Lightbulb + "20 W" · 4.47 → 7.60 ===
+        tl.to(scope + "#stat-bulb", { opacity: 1, y: 0, duration: 0.48, ease: "back.out(1.2)" }, 4.47);
+        tl.to(scope + ".bulb-svg path", { strokeDashoffset: 0, duration: 0.80, stagger: 0.05, ease: "power2.out" }, 4.55);
+        tl.to(scope + "#stat-bulb", { opacity: 0, y: -8, duration: 0.28, ease: "power2.in" }, 7.60);
+
+        // === Event #4 · Comparison 20 W × 1000 → 20 kW · 11.00 → 13.20 ===
+        tl.to(scope + "#stat-compare", { opacity: 1, duration: 0.01 }, 11.00);
+        tl.to(scope + "#stat-compare .sc-card:first-child",
+              { opacity: 1, y: 0, duration: 0.38, ease: "back.out(1.3)" }, 11.00);
+        tl.to(scope + "#stat-compare .sc-arrow",
+              { opacity: 1, scale: 1.0, duration: 0.42, ease: "back.out(2)" }, 11.28);
+        tl.to(scope + "#stat-compare .sc-card.sc-hero",
+              { opacity: 1, y: 0, duration: 0.42, ease: "back.out(1.3)" }, 11.50);
+        tl.to(scope + "#stat-compare", { opacity: 0, y: -10, duration: 0.30, ease: "power2.in" }, 13.20);
+
+        // === Event #6 · Editorial pullout BILLIONS · 22.24 → 24.40 ===
+        tl.to(scope + "#stat-pullout", { opacity: 1, duration: 0.01 }, 22.24);
+        tl.from(scope + "#stat-pullout .sp-label",
+                { opacity: 0, x: -12, duration: 0.28, ease: "power2.out" }, 22.24);
+        tl.from(scope + "#stat-pullout .sp-value",
+                { opacity: 0, y: 24, scale: 0.96, duration: 0.55, ease: "expo.out" }, 22.34);
+        tl.to(scope + "#stat-pullout .sp-rule",
+              { scaleX: 1, duration: 0.55, ease: "power2.out" }, 22.60);
+        tl.from(scope + "#stat-pullout .sp-meta",
+                { opacity: 0, y: 10, duration: 0.32, ease: "power2.out" }, 22.80);
+        // Subtle breath on the hero figure so the 1.5s hold doesn't freeze.
+        tl.to(scope + "#stat-pullout .sp-value",
+              { scale: 1.03, duration: 0.75, ease: "sine.inOut", yoyo: true, repeat: 1 },
+              22.90);
+        tl.to(scope + "#stat-pullout", { opacity: 0, y: -10, duration: 0.30, ease: "power2.in" }, 24.40);
+
+        // Anchor tween — Law 10
+        tl.to({}, { duration: COMP_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["overlay"] = tl;
+      })();
+    </script>
+  </div>
+</template>

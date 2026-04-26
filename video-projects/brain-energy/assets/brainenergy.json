@@ -1,0 +1,767 @@
+[
+  {
+    "text": "Your",
+    "start": 0.15,
+    "end": 0.25
+  },
+  {
+    "text": "brain",
+    "start": 0.35,
+    "end": 0.56
+  },
+  {
+    "text": "mogs",
+    "start": 0.56,
+    "end": 0.81
+  },
+  {
+    "text": "every",
+    "start": 0.81,
+    "end": 1.12
+  },
+  {
+    "text": "single",
+    "start": 1.12,
+    "end": 1.5
+  },
+  {
+    "text": "computer",
+    "start": 1.5,
+    "end": 2.04
+  },
+  {
+    "text": "in",
+    "start": 2.04,
+    "end": 2.12
+  },
+  {
+    "text": "terms",
+    "start": 2.18,
+    "end": 2.4
+  },
+  {
+    "text": "of",
+    "start": 2.4,
+    "end": 2.51
+  },
+  {
+    "text": "energy",
+    "start": 2.51,
+    "end": 2.83
+  },
+  {
+    "text": "efficiency.",
+    "start": 2.91,
+    "end": 3.36
+  },
+  {
+    "text": "Your",
+    "start": 3.51,
+    "end": 3.58
+  },
+  {
+    "text": "brain",
+    "start": 3.58,
+    "end": 3.86
+  },
+  {
+    "text": "runs",
+    "start": 3.86,
+    "end": 4.08
+  },
+  {
+    "text": "at",
+    "start": 4.08,
+    "end": 4.19
+  },
+  {
+    "text": "about",
+    "start": 4.19,
+    "end": 4.47
+  },
+  {
+    "text": "20",
+    "start": 4.47,
+    "end": 4.81
+  },
+  {
+    "text": "watts.",
+    "start": 4.81,
+    "end": 5.12
+  },
+  {
+    "text": "That's",
+    "start": 5.27,
+    "end": 5.37
+  },
+  {
+    "text": "like",
+    "start": 5.47,
+    "end": 5.62
+  },
+  {
+    "text": "a",
+    "start": 5.62,
+    "end": 5.67
+  },
+  {
+    "text": "dim",
+    "start": 5.67,
+    "end": 5.82
+  },
+  {
+    "text": "light",
+    "start": 5.82,
+    "end": 6.07
+  },
+  {
+    "text": "bulb,",
+    "start": 6.18,
+    "end": 6.41
+  },
+  {
+    "text": "even",
+    "start": 6.41,
+    "end": 6.59
+  },
+  {
+    "text": "less",
+    "start": 6.61,
+    "end": 6.76
+  },
+  {
+    "text": "than",
+    "start": 6.85,
+    "end": 6.98
+  },
+  {
+    "text": "an",
+    "start": 6.98,
+    "end": 7.07
+  },
+  {
+    "text": "iPhone",
+    "start": 7.07,
+    "end": 7.35
+  },
+  {
+    "text": "charger.",
+    "start": 7.35,
+    "end": 7.84
+  },
+  {
+    "text": "To",
+    "start": 7.84,
+    "end": 7.99
+  },
+  {
+    "text": "do",
+    "start": 7.99,
+    "end": 8.04
+  },
+  {
+    "text": "what",
+    "start": 8.04,
+    "end": 8.25
+  },
+  {
+    "text": "your",
+    "start": 8.25,
+    "end": 8.46
+  },
+  {
+    "text": "brain",
+    "start": 8.46,
+    "end": 8.69
+  },
+  {
+    "text": "does",
+    "start": 8.76,
+    "end": 8.93
+  },
+  {
+    "text": "in",
+    "start": 8.93,
+    "end": 9
+  },
+  {
+    "text": "a",
+    "start": 9,
+    "end": 9.09
+  },
+  {
+    "text": "single",
+    "start": 9.09,
+    "end": 9.39
+  },
+  {
+    "text": "conversation,",
+    "start": 9.39,
+    "end": 10.19
+  },
+  {
+    "text": "AI",
+    "start": 10.23,
+    "end": 10.33
+  },
+  {
+    "text": "takes",
+    "start": 10.33,
+    "end": 10.65
+  },
+  {
+    "text": "about",
+    "start": 10.65,
+    "end": 10.92
+  },
+  {
+    "text": "20",
+    "start": 11.01,
+    "end": 11.36
+  },
+  {
+    "text": "kilowatts.",
+    "start": 11.36,
+    "end": 12.16
+  },
+  {
+    "text": "But",
+    "start": 12.16,
+    "end": 12.32
+  },
+  {
+    "text": "the",
+    "start": 12.32,
+    "end": 12.42
+  },
+  {
+    "text": "thing",
+    "start": 12.51,
+    "end": 12.71
+  },
+  {
+    "text": "that",
+    "start": 12.71,
+    "end": 12.91
+  },
+  {
+    "text": "keeps",
+    "start": 12.91,
+    "end": 13.11
+  },
+  {
+    "text": "researchers",
+    "start": 13.22,
+    "end": 13.71
+  },
+  {
+    "text": "up",
+    "start": 13.71,
+    "end": 13.8
+  },
+  {
+    "text": "is",
+    "start": 13.89,
+    "end": 13.92
+  },
+  {
+    "text": "that",
+    "start": 13.92,
+    "end": 13.95
+  },
+  {
+    "text": "we",
+    "start": 14.01,
+    "end": 14.16
+  },
+  {
+    "text": "don't",
+    "start": 14.16,
+    "end": 14.28
+  },
+  {
+    "text": "actually",
+    "start": 14.34,
+    "end": 14.56
+  },
+  {
+    "text": "know",
+    "start": 14.56,
+    "end": 14.72
+  },
+  {
+    "text": "why",
+    "start": 14.72,
+    "end": 14.96
+  },
+  {
+    "text": "the",
+    "start": 15.11,
+    "end": 15.13
+  },
+  {
+    "text": "brain",
+    "start": 15.13,
+    "end": 15.42
+  },
+  {
+    "text": "is",
+    "start": 15.42,
+    "end": 15.53
+  },
+  {
+    "text": "as",
+    "start": 15.53,
+    "end": 15.63
+  },
+  {
+    "text": "efficient",
+    "start": 15.63,
+    "end": 16.12
+  },
+  {
+    "text": "as",
+    "start": 16.22,
+    "end": 16.27
+  },
+  {
+    "text": "it",
+    "start": 16.27,
+    "end": 16.38
+  },
+  {
+    "text": "is.",
+    "start": 16.38,
+    "end": 16.72
+  },
+  {
+    "text": "We",
+    "start": 16.72,
+    "end": 16.88
+  },
+  {
+    "text": "just",
+    "start": 16.88,
+    "end": 16.98
+  },
+  {
+    "text": "know",
+    "start": 17.07,
+    "end": 17.22
+  },
+  {
+    "text": "that",
+    "start": 17.22,
+    "end": 17.42
+  },
+  {
+    "text": "it",
+    "start": 17.42,
+    "end": 17.52
+  },
+  {
+    "text": "does",
+    "start": 17.52,
+    "end": 17.67
+  },
+  {
+    "text": "something",
+    "start": 17.78,
+    "end": 18.24
+  },
+  {
+    "text": "fundamentally",
+    "start": 18.24,
+    "end": 18.84
+  },
+  {
+    "text": "different",
+    "start": 18.9,
+    "end": 19.12
+  },
+  {
+    "text": "than",
+    "start": 19.27,
+    "end": 19.3
+  },
+  {
+    "text": "every",
+    "start": 19.3,
+    "end": 19.53
+  },
+  {
+    "text": "other",
+    "start": 19.53,
+    "end": 19.76
+  },
+  {
+    "text": "computer",
+    "start": 19.76,
+    "end": 20.07
+  },
+  {
+    "text": "on",
+    "start": 20.18,
+    "end": 20.22
+  },
+  {
+    "text": "the",
+    "start": 20.22,
+    "end": 20.28
+  },
+  {
+    "text": "planet.",
+    "start": 20.38,
+    "end": 20.76
+  },
+  {
+    "text": "AI",
+    "start": 20.76,
+    "end": 20.96
+  },
+  {
+    "text": "companies",
+    "start": 20.96,
+    "end": 21.51
+  },
+  {
+    "text": "are",
+    "start": 21.51,
+    "end": 21.65
+  },
+  {
+    "text": "spending",
+    "start": 21.72,
+    "end": 22.24
+  },
+  {
+    "text": "billions",
+    "start": 22.24,
+    "end": 22.72
+  },
+  {
+    "text": "of",
+    "start": 22.72,
+    "end": 22.82
+  },
+  {
+    "text": "dollars",
+    "start": 22.82,
+    "end": 23.15
+  },
+  {
+    "text": "trying",
+    "start": 23.19,
+    "end": 23.45
+  },
+  {
+    "text": "to",
+    "start": 23.5,
+    "end": 23.58
+  },
+  {
+    "text": "bridge",
+    "start": 23.58,
+    "end": 23.87
+  },
+  {
+    "text": "this",
+    "start": 23.87,
+    "end": 24.06
+  },
+  {
+    "text": "gap.",
+    "start": 24.06,
+    "end": 24.24
+  },
+  {
+    "text": "But",
+    "start": 24.24,
+    "end": 24.4
+  },
+  {
+    "text": "the",
+    "start": 24.4,
+    "end": 24.5
+  },
+  {
+    "text": "answer",
+    "start": 24.59,
+    "end": 24.84
+  },
+  {
+    "text": "to",
+    "start": 24.84,
+    "end": 24.94
+  },
+  {
+    "text": "this",
+    "start": 24.94,
+    "end": 25.09
+  },
+  {
+    "text": "may",
+    "start": 25.16,
+    "end": 25.19
+  },
+  {
+    "text": "actually",
+    "start": 25.3,
+    "end": 25.69
+  },
+  {
+    "text": "lie",
+    "start": 25.69,
+    "end": 25.84
+  },
+  {
+    "text": "in",
+    "start": 25.84,
+    "end": 25.88
+  },
+  {
+    "text": "your",
+    "start": 25.97,
+    "end": 26.14
+  },
+  {
+    "text": "skull.",
+    "start": 26.14,
+    "end": 26.56
+  },
+  {
+    "text": "I'm",
+    "start": 26.63,
+    "end": 26.78
+  },
+  {
+    "text": "a",
+    "start": 26.78,
+    "end": 26.81
+  },
+  {
+    "text": "CS",
+    "start": 26.91,
+    "end": 27
+  },
+  {
+    "text": "student",
+    "start": 27,
+    "end": 27.51
+  },
+  {
+    "text": "at",
+    "start": 27.62,
+    "end": 27.68
+  },
+  {
+    "text": "CMU,",
+    "start": 27.68,
+    "end": 28.08
+  },
+  {
+    "text": "and",
+    "start": 28.08,
+    "end": 28.2
+  },
+  {
+    "text": "I'm",
+    "start": 28.28,
+    "end": 28.34
+  },
+  {
+    "text": "obsessed",
+    "start": 28.41,
+    "end": 28.76
+  },
+  {
+    "text": "with",
+    "start": 28.76,
+    "end": 28.96
+  },
+  {
+    "text": "this",
+    "start": 28.96,
+    "end": 29.16
+  },
+  {
+    "text": "problem.",
+    "start": 29.16,
+    "end": 29.64
+  },
+  {
+    "text": "So",
+    "start": 29.64,
+    "end": 29.83
+  },
+  {
+    "text": "I'm",
+    "start": 29.83,
+    "end": 29.94
+  },
+  {
+    "text": "building",
+    "start": 30.03,
+    "end": 30.42
+  },
+  {
+    "text": "a",
+    "start": 30.42,
+    "end": 30.47
+  },
+  {
+    "text": "way",
+    "start": 30.47,
+    "end": 30.63
+  },
+  {
+    "text": "to",
+    "start": 30.74,
+    "end": 30.75
+  },
+  {
+    "text": "copy",
+    "start": 30.75,
+    "end": 30.98
+  },
+  {
+    "text": "exactly",
+    "start": 30.98,
+    "end": 31.32
+  },
+  {
+    "text": "what",
+    "start": 31.41,
+    "end": 31.62
+  },
+  {
+    "text": "the",
+    "start": 31.62,
+    "end": 31.79
+  },
+  {
+    "text": "brain",
+    "start": 31.79,
+    "end": 32.03
+  },
+  {
+    "text": "does",
+    "start": 32.07,
+    "end": 32.4
+  },
+  {
+    "text": "and",
+    "start": 32.4,
+    "end": 32.51
+  },
+  {
+    "text": "publishing",
+    "start": 32.59,
+    "end": 33
+  },
+  {
+    "text": "all",
+    "start": 33.15,
+    "end": 33.16
+  },
+  {
+    "text": "of",
+    "start": 33.16,
+    "end": 33.23
+  },
+  {
+    "text": "it.",
+    "start": 33.29,
+    "end": 33.44
+  },
+  {
+    "text": "If",
+    "start": 33.44,
+    "end": 33.59
+  },
+  {
+    "text": "you",
+    "start": 33.59,
+    "end": 33.64
+  },
+  {
+    "text": "want",
+    "start": 33.64,
+    "end": 33.79
+  },
+  {
+    "text": "to",
+    "start": 33.8,
+    "end": 33.88
+  },
+  {
+    "text": "build",
+    "start": 33.88,
+    "end": 34.06
+  },
+  {
+    "text": "something",
+    "start": 34.07,
+    "end": 34.39
+  },
+  {
+    "text": "along",
+    "start": 34.5,
+    "end": 34.6
+  },
+  {
+    "text": "with",
+    "start": 34.7,
+    "end": 34.77
+  },
+  {
+    "text": "me",
+    "start": 34.77,
+    "end": 34.88
+  },
+  {
+    "text": "that",
+    "start": 34.88,
+    "end": 35.07
+  },
+  {
+    "text": "helps",
+    "start": 35.07,
+    "end": 35.3
+  },
+  {
+    "text": "save",
+    "start": 35.3,
+    "end": 35.52
+  },
+  {
+    "text": "the",
+    "start": 35.52,
+    "end": 35.7
+  },
+  {
+    "text": "planet,",
+    "start": 35.7,
+    "end": 36.18
+  },
+  {
+    "text": "follow",
+    "start": 36.18,
+    "end": 36.52
+  },
+  {
+    "text": "along",
+    "start": 36.52,
+    "end": 36.76
+  },
+  {
+    "text": "for",
+    "start": 36.91,
+    "end": 36.95
+  },
+  {
+    "text": "more.",
+    "start": 36.95,
+    "end": 37.35
+  }
+]
