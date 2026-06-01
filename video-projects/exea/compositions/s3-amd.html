@@ -1,0 +1,155 @@
+<template id="s3-amd-template">
+  <div
+    data-composition-id="s3-amd"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="1.35"
+  >
+    <div class="amd-anchor">
+      <div class="amd-card" id="amd-card">
+        <div class="amd-row">
+          <svg class="amd-mark" id="amd-mark" viewBox="0 0 100 100" width="60" height="60">
+            <!-- Stylized AMD-inspired arrow-square mark (back + front layered). -->
+            <path class="amd-mark-back"
+                  d="M 100 0 L 100 70 L 70 100 L 0 100 L 0 30 L 30 0 Z"
+                  fill="currentColor"/>
+            <path class="amd-mark-front"
+                  d="M 75 25 L 75 55 L 55 75 L 25 75 L 25 45 L 45 25 Z"
+                  fill="rgba(24,24,27,0.92)"/>
+          </svg>
+          <div class="amd-word" id="amd-word">AMD</div>
+        </div>
+        <div class="amd-sub" id="amd-sub">MI300X &middot; ROCm</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s3-amd"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-canvas:    #0a0a09;
+        --tejas-surface:   #18181b;
+        --tejas-border:    #27272a;
+        --tejas-border-strong: #3f3f46;
+        --tejas-muted:     #71717a;
+        --tejas-soft:      #d4d4d8;
+        --tejas-paper:     #fafaf6;
+        font-family: "Geist", "Inter", sans-serif;
+        color: var(--tejas-paper);
+      }
+      [data-composition-id="s3-amd"] .amd-anchor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        /* Sits beneath the exea brand block (which is top:200 + ~340px tall). */
+        top: 600px;
+        display: flex;
+        justify-content: center;
+      }
+      [data-composition-id="s3-amd"] .amd-card {
+        background: rgba(24, 24, 27, 0.82);
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 12px;
+        padding: 18px 36px 20px;
+        backdrop-filter: blur(14px) saturate(1.05);
+        -webkit-backdrop-filter: blur(14px) saturate(1.05);
+        box-shadow:
+          0 18px 44px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(250, 250, 246, 0.04);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s3-amd"] .amd-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      [data-composition-id="s3-amd"] .amd-mark {
+        color: var(--tejas-paper);
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+      [data-composition-id="s3-amd"] .amd-word {
+        font-family: "Helvetica Neue", "Geist", "Inter", "Arial Black", sans-serif;
+        font-weight: 900;
+        font-size: 52px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--tejas-paper);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s3-amd"] .amd-sub {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        color: var(--tejas-muted);
+        text-transform: uppercase;
+        opacity: 0;
+        margin-top: 10px;
+        will-change: transform, opacity;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 1.35;
+        const tl = gsap.timeline({ paused: true });
+
+        // Clip starts at global 7.95, lead-in to "AMD's" at 8.12 = local 0.17
+
+        // === Card frame fades in at local 0.00 ===
+        tl.fromTo("#amd-card",
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.28, ease: "back.out(1.2)" },
+          0.00
+        );
+        tl.fromTo("#amd-mark",
+          { opacity: 0, scale: 0.85, rotate: -4 },
+          { opacity: 1, scale: 1, rotate: 0, duration: 0.32, ease: "back.out(1.4)", transformOrigin: "50% 50%" },
+          0.00
+        );
+        tl.fromTo("#amd-word",
+          { opacity: 0, x: -6 },
+          { opacity: 1, x: 0, duration: 0.26, ease: "power2.out" },
+          0.04
+        );
+
+        // === Word-landing micro-pulse on "AMD's" (global 8.12 = local 0.17) ===
+        tl.to("#amd-word",
+          { scale: 1.06, duration: 0.14, ease: "power2.out" },
+          0.17
+        ).to("#amd-word",
+          { scale: 1, duration: 0.20, ease: "power2.inOut" },
+          0.31
+        );
+
+        // === Subtitle fades in on word "cloud" (global 8.41 = local 0.46) ===
+        tl.fromTo("#amd-sub",
+          { y: 6, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.22, ease: "power2.out" },
+          0.46
+        );
+
+        // === Exit with exea block at global 9.20 = local 1.25 ===
+        tl.to("#amd-card",
+          { y: 6, opacity: 0, duration: 0.30, ease: "power2.in" },
+          1.05
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s3-amd"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,74 @@
+<template id="s4-proof-template">
+  <div
+    data-composition-id="s4-proof"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="0.80"
+  >
+    <div class="prf-anchor">
+      <div class="prf-card" id="prf-card">
+        <img class="prf-img" src="assets/presonance-report.png" alt="" />
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s4-proof"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-border: #27272a;
+      }
+      [data-composition-id="s4-proof"] .prf-anchor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 460px;
+        display: flex;
+        justify-content: center;
+      }
+      [data-composition-id="s4-proof"] .prf-card {
+        width: 720px;
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s4-proof"] .prf-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 0.80;
+        const tl = gsap.timeline({ paused: true });
+
+        // === 0.00 — Card scales + fades in (0.12s power2.out) ===
+        tl.fromTo("#prf-card",
+          { scale: 0.94, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.12, ease: "power2.out" },
+          0.00
+        );
+
+        // === 0.60 — Card fades out with slight scale-out (0.20s power2.in) ===
+        tl.to("#prf-card",
+          { scale: 1.02, opacity: 0, duration: 0.20, ease: "power2.in" },
+          0.60
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s4-proof"] = tl;
+      })();
+    </script>
+  </div>
+</template>

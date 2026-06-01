@@ -1,0 +1,1027 @@
+[
+  {
+    "text": "I'm",
+    "start": 0,
+    "end": 0.22
+  },
+  {
+    "text": "17,",
+    "start": 0.31,
+    "end": 0.84
+  },
+  {
+    "text": "and",
+    "start": 0.84,
+    "end": 1.02
+  },
+  {
+    "text": "I",
+    "start": 1.02,
+    "end": 1.29
+  },
+  {
+    "text": "just",
+    "start": 1.29,
+    "end": 1.45
+  },
+  {
+    "text": "got",
+    "start": 1.45,
+    "end": 1.68
+  },
+  {
+    "text": "invited",
+    "start": 1.68,
+    "end": 2.28
+  },
+  {
+    "text": "to",
+    "start": 2.28,
+    "end": 2.37
+  },
+  {
+    "text": "publish",
+    "start": 2.41,
+    "end": 2.76
+  },
+  {
+    "text": "my",
+    "start": 2.76,
+    "end": 2.85
+  },
+  {
+    "text": "research",
+    "start": 2.85,
+    "end": 3.24
+  },
+  {
+    "text": "at",
+    "start": 3.24,
+    "end": 3.44
+  },
+  {
+    "text": "the",
+    "start": 3.44,
+    "end": 3.6
+  },
+  {
+    "text": "most",
+    "start": 3.6,
+    "end": 3.86
+  },
+  {
+    "text": "prestigious",
+    "start": 3.86,
+    "end": 4.58
+  },
+  {
+    "text": "neural",
+    "start": 4.67,
+    "end": 5
+  },
+  {
+    "text": "AI",
+    "start": 5,
+    "end": 5.14
+  },
+  {
+    "text": "conference",
+    "start": 5.31,
+    "end": 5.83
+  },
+  {
+    "text": "in",
+    "start": 5.83,
+    "end": 5.97
+  },
+  {
+    "text": "the",
+    "start": 5.97,
+    "end": 6.02
+  },
+  {
+    "text": "world",
+    "start": 6.29,
+    "end": 6.51
+  },
+  {
+    "text": "on",
+    "start": 6.51,
+    "end": 6.65
+  },
+  {
+    "text": "how",
+    "start": 6.65,
+    "end": 6.85
+  },
+  {
+    "text": "I",
+    "start": 6.85,
+    "end": 6.92
+  },
+  {
+    "text": "reduce",
+    "start": 6.92,
+    "end": 7.33
+  },
+  {
+    "text": "the",
+    "start": 7.33,
+    "end": 7.53
+  },
+  {
+    "text": "energy",
+    "start": 7.53,
+    "end": 7.94
+  },
+  {
+    "text": "cost",
+    "start": 7.94,
+    "end": 8.21
+  },
+  {
+    "text": "of",
+    "start": 8.21,
+    "end": 8.35
+  },
+  {
+    "text": "llama",
+    "start": 8.35,
+    "end": 8.69
+  },
+  {
+    "text": "by",
+    "start": 8.69,
+    "end": 8.83
+  },
+  {
+    "text": "10x.",
+    "start": 8.83,
+    "end": 9.4
+  },
+  {
+    "text": "Your",
+    "start": 9.4,
+    "end": 9.71
+  },
+  {
+    "text": "brain",
+    "start": 9.71,
+    "end": 9.94
+  },
+  {
+    "text": "doesn't",
+    "start": 9.94,
+    "end": 10.36
+  },
+  {
+    "text": "store",
+    "start": 10.36,
+    "end": 10.42
+  },
+  {
+    "text": "data",
+    "start": 10.69,
+    "end": 10.9
+  },
+  {
+    "text": "perfectly,",
+    "start": 10.9,
+    "end": 11.56
+  },
+  {
+    "text": "it",
+    "start": 11.56,
+    "end": 11.68
+  },
+  {
+    "text": "stores",
+    "start": 11.68,
+    "end": 12.03
+  },
+  {
+    "text": "low-resolution",
+    "start": 12.03,
+    "end": 12.88
+  },
+  {
+    "text": "versions,",
+    "start": 12.88,
+    "end": 13.52
+  },
+  {
+    "text": "and",
+    "start": 13.52,
+    "end": 13.6
+  },
+  {
+    "text": "that's",
+    "start": 13.6,
+    "end": 13.76
+  },
+  {
+    "text": "why",
+    "start": 13.76,
+    "end": 13.9
+  },
+  {
+    "text": "you",
+    "start": 13.9,
+    "end": 14.07
+  },
+  {
+    "text": "can",
+    "start": 14.07,
+    "end": 14.18
+  },
+  {
+    "text": "remember",
+    "start": 14.18,
+    "end": 14.46
+  },
+  {
+    "text": "a",
+    "start": 14.58,
+    "end": 14.61
+  },
+  {
+    "text": "picture",
+    "start": 14.61,
+    "end": 14.78
+  },
+  {
+    "text": "of",
+    "start": 14.78,
+    "end": 15.05
+  },
+  {
+    "text": "your",
+    "start": 15.05,
+    "end": 15.23
+  },
+  {
+    "text": "friend's",
+    "start": 15.23,
+    "end": 15.61
+  },
+  {
+    "text": "face,",
+    "start": 15.61,
+    "end": 15.89
+  },
+  {
+    "text": "but",
+    "start": 15.89,
+    "end": 16.03
+  },
+  {
+    "text": "not",
+    "start": 16.03,
+    "end": 16.13
+  },
+  {
+    "text": "the",
+    "start": 16.17,
+    "end": 16.31
+  },
+  {
+    "text": "exact",
+    "start": 16.31,
+    "end": 16.55
+  },
+  {
+    "text": "pixels",
+    "start": 16.55,
+    "end": 16.83
+  },
+  {
+    "text": "themselves.",
+    "start": 16.85,
+    "end": 17.6
+  },
+  {
+    "text": "AI",
+    "start": 17.6,
+    "end": 17.75
+  },
+  {
+    "text": "does",
+    "start": 17.91,
+    "end": 18.06
+  },
+  {
+    "text": "the",
+    "start": 18.06,
+    "end": 18.28
+  },
+  {
+    "text": "exact",
+    "start": 18.28,
+    "end": 18.62
+  },
+  {
+    "text": "opposite.",
+    "start": 18.89,
+    "end": 19.56
+  },
+  {
+    "text": "A",
+    "start": 19.56,
+    "end": 19.62
+  },
+  {
+    "text": "model",
+    "start": 19.87,
+    "end": 19.93
+  },
+  {
+    "text": "like",
+    "start": 19.93,
+    "end": 20.17
+  },
+  {
+    "text": "llama",
+    "start": 20.17,
+    "end": 20.47
+  },
+  {
+    "text": "stores",
+    "start": 20.47,
+    "end": 20.58
+  },
+  {
+    "text": "data",
+    "start": 20.85,
+    "end": 21.08
+  },
+  {
+    "text": "at",
+    "start": 21.08,
+    "end": 21.2
+  },
+  {
+    "text": "a",
+    "start": 21.2,
+    "end": 21.26
+  },
+  {
+    "text": "resolution",
+    "start": 21.26,
+    "end": 21.88
+  },
+  {
+    "text": "way",
+    "start": 21.88,
+    "end": 22.06
+  },
+  {
+    "text": "higher",
+    "start": 22.06,
+    "end": 22.43
+  },
+  {
+    "text": "than",
+    "start": 22.43,
+    "end": 22.63
+  },
+  {
+    "text": "your",
+    "start": 22.67,
+    "end": 22.91
+  },
+  {
+    "text": "brain",
+    "start": 22.91,
+    "end": 23.22
+  },
+  {
+    "text": "ever",
+    "start": 23.22,
+    "end": 23.46
+  },
+  {
+    "text": "needs.",
+    "start": 23.46,
+    "end": 24.04
+  },
+  {
+    "text": "So",
+    "start": 24.04,
+    "end": 24.16
+  },
+  {
+    "text": "I",
+    "start": 24.16,
+    "end": 24.22
+  },
+  {
+    "text": "compress",
+    "start": 24.35,
+    "end": 24.71
+  },
+  {
+    "text": "the",
+    "start": 24.71,
+    "end": 24.89
+  },
+  {
+    "text": "weights",
+    "start": 24.89,
+    "end": 25.06
+  },
+  {
+    "text": "of",
+    "start": 25.33,
+    "end": 25.43
+  },
+  {
+    "text": "llama",
+    "start": 25.47,
+    "end": 25.74
+  },
+  {
+    "text": "way",
+    "start": 25.74,
+    "end": 25.92
+  },
+  {
+    "text": "lower,",
+    "start": 25.92,
+    "end": 26.34
+  },
+  {
+    "text": "from",
+    "start": 26.34,
+    "end": 26.58
+  },
+  {
+    "text": "16",
+    "start": 26.58,
+    "end": 26.95
+  },
+  {
+    "text": "bits",
+    "start": 26.95,
+    "end": 27.19
+  },
+  {
+    "text": "to",
+    "start": 27.19,
+    "end": 27.3
+  },
+  {
+    "text": "4,",
+    "start": 27.35,
+    "end": 27.61
+  },
+  {
+    "text": "using",
+    "start": 27.61,
+    "end": 27.91
+  },
+  {
+    "text": "a",
+    "start": 27.91,
+    "end": 27.97
+  },
+  {
+    "text": "method",
+    "start": 27.97,
+    "end": 28.34
+  },
+  {
+    "text": "called",
+    "start": 28.34,
+    "end": 28.64
+  },
+  {
+    "text": "int",
+    "start": 28.71,
+    "end": 28.98
+  },
+  {
+    "text": "for",
+    "start": 29.12,
+    "end": 29.15
+  },
+  {
+    "text": "quantization.",
+    "start": 29.31,
+    "end": 30.02
+  },
+  {
+    "text": "This",
+    "start": 30.02,
+    "end": 30.53
+  },
+  {
+    "text": "is",
+    "start": 30.53,
+    "end": 30.65
+  },
+  {
+    "text": "biomimicry.",
+    "start": 30.65,
+    "end": 31.6
+  },
+  {
+    "text": "The",
+    "start": 31.6,
+    "end": 31.74
+  },
+  {
+    "text": "brain",
+    "start": 31.91,
+    "end": 31.98
+  },
+  {
+    "text": "figured",
+    "start": 31.98,
+    "end": 32.3
+  },
+  {
+    "text": "out",
+    "start": 32.33,
+    "end": 32.45
+  },
+  {
+    "text": "thousands",
+    "start": 32.45,
+    "end": 32.62
+  },
+  {
+    "text": "of",
+    "start": 32.89,
+    "end": 32.97
+  },
+  {
+    "text": "years",
+    "start": 32.97,
+    "end": 33.21
+  },
+  {
+    "text": "ago",
+    "start": 33.21,
+    "end": 33.3
+  },
+  {
+    "text": "that",
+    "start": 33.38,
+    "end": 33.54
+  },
+  {
+    "text": "you",
+    "start": 33.54,
+    "end": 33.68
+  },
+  {
+    "text": "don't",
+    "start": 33.68,
+    "end": 33.91
+  },
+  {
+    "text": "need",
+    "start": 33.91,
+    "end": 34.1
+  },
+  {
+    "text": "to",
+    "start": 34.1,
+    "end": 34.18
+  },
+  {
+    "text": "store",
+    "start": 34.19,
+    "end": 34.43
+  },
+  {
+    "text": "data",
+    "start": 34.43,
+    "end": 34.62
+  },
+  {
+    "text": "at",
+    "start": 34.62,
+    "end": 34.8
+  },
+  {
+    "text": "this",
+    "start": 34.8,
+    "end": 34.96
+  },
+  {
+    "text": "resolution,",
+    "start": 35.27,
+    "end": 35.65
+  },
+  {
+    "text": "and",
+    "start": 35.69,
+    "end": 35.87
+  },
+  {
+    "text": "now",
+    "start": 35.87,
+    "end": 35.98
+  },
+  {
+    "text": "I'm",
+    "start": 36.11,
+    "end": 36.23
+  },
+  {
+    "text": "just",
+    "start": 36.25,
+    "end": 36.47
+  },
+  {
+    "text": "copying",
+    "start": 36.47,
+    "end": 36.89
+  },
+  {
+    "text": "it",
+    "start": 36.89,
+    "end": 37.01
+  },
+  {
+    "text": "with",
+    "start": 37.01,
+    "end": 37.25
+  },
+  {
+    "text": "AI.",
+    "start": 37.25,
+    "end": 37.59
+  },
+  {
+    "text": "I",
+    "start": 37.6,
+    "end": 37.67
+  },
+  {
+    "text": "tested",
+    "start": 37.91,
+    "end": 38.09
+  },
+  {
+    "text": "this",
+    "start": 38.09,
+    "end": 38.3
+  },
+  {
+    "text": "on",
+    "start": 38.42,
+    "end": 38.51
+  },
+  {
+    "text": "my",
+    "start": 38.51,
+    "end": 38.62
+  },
+  {
+    "text": "GPU,",
+    "start": 38.86,
+    "end": 38.99
+  },
+  {
+    "text": "and",
+    "start": 39.01,
+    "end": 39.21
+  },
+  {
+    "text": "the",
+    "start": 39.21,
+    "end": 39.42
+  },
+  {
+    "text": "energy",
+    "start": 39.42,
+    "end": 39.84
+  },
+  {
+    "text": "consumption",
+    "start": 39.84,
+    "end": 40.62
+  },
+  {
+    "text": "went",
+    "start": 40.62,
+    "end": 40.88
+  },
+  {
+    "text": "from",
+    "start": 40.91,
+    "end": 41.18
+  },
+  {
+    "text": "87",
+    "start": 41.18,
+    "end": 41.57
+  },
+  {
+    "text": "watts",
+    "start": 41.67,
+    "end": 41.95
+  },
+  {
+    "text": "to",
+    "start": 41.95,
+    "end": 42.09
+  },
+  {
+    "text": "42.",
+    "start": 42.09,
+    "end": 42.8
+  },
+  {
+    "text": "That's",
+    "start": 43.08,
+    "end": 43.22
+  },
+  {
+    "text": "a",
+    "start": 43.22,
+    "end": 43.26
+  },
+  {
+    "text": "52%",
+    "start": 43.29,
+    "end": 43.78
+  },
+  {
+    "text": "production",
+    "start": 43.78,
+    "end": 44.49
+  },
+  {
+    "text": "in",
+    "start": 44.49,
+    "end": 44.63
+  },
+  {
+    "text": "energy",
+    "start": 44.63,
+    "end": 45.05
+  },
+  {
+    "text": "usage",
+    "start": 45.05,
+    "end": 45.4
+  },
+  {
+    "text": "per",
+    "start": 45.4,
+    "end": 45.61
+  },
+  {
+    "text": "token.",
+    "start": 45.61,
+    "end": 46.22
+  },
+  {
+    "text": "And",
+    "start": 46.22,
+    "end": 46.41
+  },
+  {
+    "text": "the",
+    "start": 46.53,
+    "end": 46.6
+  },
+  {
+    "text": "model",
+    "start": 46.6,
+    "end": 46.92
+  },
+  {
+    "text": "quality",
+    "start": 46.92,
+    "end": 47.24
+  },
+  {
+    "text": "only",
+    "start": 47.51,
+    "end": 47.63
+  },
+  {
+    "text": "graduated",
+    "start": 47.65,
+    "end": 48.21
+  },
+  {
+    "text": "by",
+    "start": 48.22,
+    "end": 48.35
+  },
+  {
+    "text": "2.5%.",
+    "start": 48.35,
+    "end": 49.24
+  },
+  {
+    "text": "This",
+    "start": 49.24,
+    "end": 49.395
+  },
+  {
+    "text": "is",
+    "start": 49.395,
+    "end": 49.55
+  },
+  {
+    "text": "episode",
+    "start": 49.55,
+    "end": 49.92
+  },
+  {
+    "text": "2",
+    "start": 49.92,
+    "end": 50.08
+  },
+  {
+    "text": "in",
+    "start": 50.08,
+    "end": 50.18
+  },
+  {
+    "text": "a",
+    "start": 50.18,
+    "end": 50.23
+  },
+  {
+    "text": "miniseries,",
+    "start": 50.23,
+    "end": 50.85
+  },
+  {
+    "text": "where",
+    "start": 50.85,
+    "end": 51.11
+  },
+  {
+    "text": "I",
+    "start": 51.11,
+    "end": 51.16
+  },
+  {
+    "text": "use",
+    "start": 51.16,
+    "end": 51.32
+  },
+  {
+    "text": "neuroscience",
+    "start": 51.32,
+    "end": 51.93
+  },
+  {
+    "text": "to",
+    "start": 51.99,
+    "end": 52.06
+  },
+  {
+    "text": "revolutionize",
+    "start": 52.06,
+    "end": 52.74
+  },
+  {
+    "text": "the",
+    "start": 52.74,
+    "end": 52.9
+  },
+  {
+    "text": "energy",
+    "start": 52.9,
+    "end": 53.21
+  },
+  {
+    "text": "cost",
+    "start": 53.61,
+    "end": 53.78
+  },
+  {
+    "text": "of",
+    "start": 53.78,
+    "end": 53.99
+  },
+  {
+    "text": "AI.",
+    "start": 54.03,
+    "end": 54.64
+  },
+  {
+    "text": "If",
+    "start": 54.64,
+    "end": 54.74
+  },
+  {
+    "text": "you",
+    "start": 54.74,
+    "end": 54.95
+  },
+  {
+    "text": "want",
+    "start": 54.95,
+    "end": 55.09
+  },
+  {
+    "text": "to",
+    "start": 55.13,
+    "end": 55.19
+  },
+  {
+    "text": "see",
+    "start": 55.19,
+    "end": 55.34
+  },
+  {
+    "text": "a",
+    "start": 55.34,
+    "end": 55.37
+  },
+  {
+    "text": "high",
+    "start": 55.46,
+    "end": 55.59
+  },
+  {
+    "text": "school",
+    "start": 55.59,
+    "end": 55.66
+  },
+  {
+    "text": "student",
+    "start": 55.93,
+    "end": 56.24
+  },
+  {
+    "text": "reduce",
+    "start": 56.24,
+    "end": 56.54
+  },
+  {
+    "text": "the",
+    "start": 56.54,
+    "end": 56.69
+  },
+  {
+    "text": "cost",
+    "start": 56.69,
+    "end": 56.89
+  },
+  {
+    "text": "of",
+    "start": 56.89,
+    "end": 56.99
+  },
+  {
+    "text": "AI",
+    "start": 56.99,
+    "end": 57.09
+  },
+  {
+    "text": "by",
+    "start": 57.09,
+    "end": 57.19
+  },
+  {
+    "text": "a",
+    "start": 57.19,
+    "end": 57.24
+  },
+  {
+    "text": "factor",
+    "start": 57.24,
+    "end": 57.54
+  },
+  {
+    "text": "of",
+    "start": 57.54,
+    "end": 57.64
+  },
+  {
+    "text": "10,",
+    "start": 57.64,
+    "end": 58.03
+  },
+  {
+    "text": "follow",
+    "start": 58.04,
+    "end": 58.33
+  },
+  {
+    "text": "along",
+    "start": 58.34,
+    "end": 58.61
+  },
+  {
+    "text": "for",
+    "start": 58.93,
+    "end": 59.62
+  },
+  {
+    "text": "more.",
+    "start": 59.91,
+    "end": 61.03
+  }
+]

@@ -1,0 +1,200 @@
+<template id="s4-method-template">
+  <div
+    data-composition-id="s4-method"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="6.00"
+  >
+    <div class="mth-anchor">
+      <div class="mth-card" id="mth-card">
+
+        <div class="mth-row" id="mth-row-1">
+          <div class="mth-label">LEARN SET</div>
+          <div class="mth-value-wrap">
+            <span class="mth-value" id="mth-val-1">600</span>
+            <span class="mth-suffix" id="mth-suf-1">facts</span>
+          </div>
+        </div>
+        <div class="mth-divider" id="mth-div-12"></div>
+
+        <div class="mth-row" id="mth-row-2">
+          <div class="mth-label">FLAGGED</div>
+          <div class="mth-value-wrap">
+            <span class="mth-value" id="mth-val-2">20%</span>
+            <span class="mth-suffix" id="mth-suf-2">as important</span>
+          </div>
+        </div>
+        <div class="mth-divider" id="mth-div-23"></div>
+
+        <div class="mth-row" id="mth-row-3">
+          <div class="mth-label">INTERFERENCE</div>
+          <div class="mth-value-wrap">
+            <span class="mth-value" id="mth-val-3">2&thinsp;000</span>
+            <span class="mth-suffix" id="mth-suf-3">new facts</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s4-method"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-canvas:    #0a0a09;
+        --tejas-surface:   #18181b;
+        --tejas-border:    #27272a;
+        --tejas-border-strong: #3f3f46;
+        --tejas-muted:     #71717a;
+        --tejas-dim:       #a1a1aa;
+        --tejas-soft:      #d4d4d8;
+        --tejas-paper:     #fafaf6;
+        font-family: "Geist", "Inter", sans-serif;
+      }
+      [data-composition-id="s4-method"] .mth-anchor {
+        position: absolute;
+        left: 36px;
+        right: 36px;
+        top: 100px;
+      }
+      [data-composition-id="s4-method"] .mth-card {
+        background: rgba(24, 24, 27, 0.86);
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 14px;
+        padding: 28px 36px;
+        backdrop-filter: blur(14px) saturate(1.05);
+        -webkit-backdrop-filter: blur(14px) saturate(1.05);
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 rgba(250, 250, 246, 0.05);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s4-method"] .mth-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 6px 0;
+        min-height: 70px;
+      }
+      [data-composition-id="s4-method"] .mth-label {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        color: var(--tejas-muted);
+        text-transform: uppercase;
+        opacity: 0;
+        will-change: opacity;
+      }
+      [data-composition-id="s4-method"] .mth-value-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+      }
+      [data-composition-id="s4-method"] .mth-value {
+        font-weight: 800;
+        font-size: 56px;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--tejas-paper);
+        font-variant-numeric: tabular-nums;
+        opacity: 0;
+        text-shadow: 0 0 24px rgba(250, 250, 246, 0.14);
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s4-method"] .mth-suffix {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--tejas-dim);
+        opacity: 0;
+        will-change: opacity;
+      }
+      [data-composition-id="s4-method"] .mth-divider {
+        height: 1px;
+        background: var(--tejas-border);
+        transform: scaleX(0);
+        transform-origin: left center;
+        margin: 4px 0;
+        will-change: transform;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 6.00;
+        const tl = gsap.timeline({ paused: true });
+
+        // === Card + all 3 row labels + dividers fade in TOGETHER at 0.00 (no empty-card window) ===
+        tl.fromTo("#mth-card",
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.36, ease: "back.out(1.3)" },
+          0.00
+        );
+        tl.to("[data-composition-id='s4-method'] .mth-label",
+          { opacity: 1, duration: 0.30, ease: "power2.out", stagger: 0.06 },
+          0.00
+        );
+        tl.to("#mth-div-12",
+          { scaleX: 1, duration: 0.40, ease: "expo.out" },
+          0.12
+        );
+        tl.to("#mth-div-23",
+          { scaleX: 1, duration: 0.40, ease: "expo.out" },
+          0.18
+        );
+
+        // === Row 1 value 600 scales in on word "600" (global 27.73 = local 0.33) ===
+        tl.fromTo("#mth-val-1",
+          { scale: 1.15, opacity: 0, y: 4 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.34, ease: "back.out(1.4)" },
+          0.33
+        );
+        tl.to("#mth-suf-1",
+          { opacity: 1, duration: 0.22, ease: "power2.out" },
+          0.50
+        );
+
+        // === Row 2 value 20% scales in on word "20%" (global 29.17 = local 1.77) ===
+        tl.fromTo("#mth-val-2",
+          { scale: 1.15, opacity: 0, y: 4 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.34, ease: "back.out(1.4)" },
+          1.77
+        );
+        tl.to("#mth-suf-2",
+          { opacity: 1, duration: 0.22, ease: "power2.out" },
+          1.94
+        );
+
+        // === Row 3 value 2000 scales in on word "2000" (global 30.78 = local 3.38) ===
+        tl.fromTo("#mth-val-3",
+          { scale: 1.15, opacity: 0, y: 4 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.34, ease: "back.out(1.4)" },
+          3.38
+        );
+        tl.to("#mth-suf-3",
+          { opacity: 1, duration: 0.22, ease: "power2.out" },
+          3.55
+        );
+
+        // === Exit at 5.65 ===
+        tl.to("#mth-card",
+          { y: -10, opacity: 0, duration: 0.30, ease: "power2.in" },
+          5.65
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s4-method"] = tl;
+      })();
+    </script>
+  </div>
+</template>

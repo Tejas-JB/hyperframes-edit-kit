@@ -1,0 +1,191 @@
+<template id="s6-recall-template">
+  <div
+    data-composition-id="s6-recall"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="4.55"
+  >
+    <div class="rc-anchor">
+      <div class="rc-row" id="rc-row">
+        <div class="rc-card" id="rc-base">
+          <div class="rc-tag">BASE</div>
+          <div class="rc-val" id="rc-base-val">72%</div>
+          <div class="rc-sub">recall</div>
+        </div>
+
+        <div class="rc-arrow" id="rc-arrow">&#x2192;</div>
+
+        <div class="rc-card rc-card--blind" id="rc-blind">
+          <div class="rc-tag" id="rc-blind-tag">BLIND</div>
+          <div class="rc-val" id="rc-blind-val">72%</div>
+          <div class="rc-sub" id="rc-blind-sub">recall</div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s6-recall"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-ink: #0f0f0e;
+        --tejas-surface: #18181b;
+        --tejas-border: #27272a;
+        --tejas-border-strong: #3f3f46;
+        --tejas-muted: #71717a;
+        --tejas-soft: #d4d4d8;
+        --tejas-paper: #fafaf6;
+        font-family: "Geist", "Inter", sans-serif;
+        color: var(--tejas-paper);
+      }
+      [data-composition-id="s6-recall"] .rc-anchor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 116px;
+        display: flex;
+        justify-content: center;
+      }
+      [data-composition-id="s6-recall"] .rc-row {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+      }
+      [data-composition-id="s6-recall"] .rc-card {
+        width: 300px;
+        border: 1.5px solid var(--tejas-border-strong);
+        background: rgba(24, 24, 27, 0.84);
+        border-radius: 16px;
+        padding: 22px 20px 20px;
+        text-align: center;
+        backdrop-filter: blur(14px) saturate(1.05);
+        -webkit-backdrop-filter: blur(14px) saturate(1.05);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(250, 250, 246, 0.05);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s6-recall"] .rc-tag {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--tejas-muted);
+        margin-bottom: 8px;
+      }
+      [data-composition-id="s6-recall"] .rc-val {
+        font-weight: 800;
+        font-size: 92px;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+        color: var(--tejas-paper);
+      }
+      [data-composition-id="s6-recall"] .rc-sub {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 18px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--tejas-muted);
+        margin-top: 6px;
+      }
+      /* Blind value starts hidden — revealed + counted up on the word "98%". */
+      [data-composition-id="s6-recall"] #rc-blind-val { opacity: 0; }
+      [data-composition-id="s6-recall"] .rc-arrow {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 44px;
+        color: var(--tejas-muted);
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 4.55;
+        const root = document.querySelector('[data-composition-id="s6-recall"]');
+        const tl = gsap.timeline({ paused: true });
+        // Clip starts at global 16.55. Word landings (local):
+        //   "72%"        17.68 = 1.13
+        //   "recall"     18.26 = 1.71
+        //   "blind model" 19.25 = 2.70
+        //   "98%"        20.32 = 3.77
+
+        // Both card frames in on "72%" (base value already showing 72)
+        tl.fromTo("#rc-base",
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.34, ease: "back.out(1.3)" },
+          1.13
+        );
+        tl.fromTo("#rc-blind",
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.34, ease: "back.out(1.3)" },
+          1.20
+        );
+        tl.fromTo("#rc-arrow",
+          { opacity: 0, x: -8 },
+          { opacity: 0.6, x: 0, duration: 0.30, ease: "power2.out" },
+          1.34
+        );
+
+        // Draw attention to the blind card on "blind model"
+        tl.to("#rc-blind-tag",
+          { color: "var(--tejas-soft)", duration: 0.26, ease: "power2.out" },
+          2.70
+        );
+
+        // PAYOFF on "98%": blind card flips to hero (paper), arrow brightens,
+        // value fades in and counts 72 → 98.
+        tl.to("#rc-blind",
+          { backgroundColor: "var(--tejas-paper)", borderColor: "var(--tejas-paper)", duration: 0.30, ease: "power2.out" },
+          3.45
+        );
+        tl.to(["#rc-blind .rc-tag", "#rc-blind-sub"],
+          { color: "var(--tejas-ink)", duration: 0.30, ease: "power2.out" },
+          3.45
+        );
+        tl.to("#rc-blind-val",
+          { color: "var(--tejas-ink)", opacity: 1, duration: 0.24, ease: "power2.out" },
+          3.45
+        );
+        tl.to("#rc-arrow",
+          { opacity: 1, color: "var(--tejas-paper)", duration: 0.24, ease: "power2.out" },
+          3.45
+        );
+
+        // Count-up 72 → 98, locking ~on the spoken word
+        const obj = { v: 72 };
+        const valEl = root.querySelector("#rc-blind-val");
+        tl.to(obj,
+          { v: 98, duration: 0.55, ease: "power2.out",
+            onUpdate: () => { valEl.textContent = Math.round(obj.v) + "%"; } },
+          3.45
+        );
+        // Lock pulse on the hero card
+        tl.to("#rc-blind",
+          { scale: 1.045, duration: 0.18, ease: "back.out(1.6)", transformOrigin: "50% 50%" },
+          3.95
+        ).to("#rc-blind",
+          { scale: 1, duration: 0.24, ease: "power2.inOut" },
+          4.13
+        );
+
+        // Exit (global 21.10 = local 4.55)
+        tl.to("#rc-row",
+          { y: -10, opacity: 0, duration: 0.26, ease: "power2.in" },
+          4.28
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s6-recall"] = tl;
+      })();
+    </script>
+  </div>
+</template>

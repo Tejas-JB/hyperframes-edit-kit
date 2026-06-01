@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Reel 6 — exea</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="assets/brand-tokens.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/GeistMono.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--tejas-ink);
+        font-family: "Geist", "Inter", sans-serif;
+        color: var(--tejas-paper);
+      }
+
+      /* Root ambient fallback — solid warm ink + soft spotlight from top-center */
+      #root-bg {
+        position: absolute;
+        inset: 0;
+        background: var(--tejas-ink);
+        z-index: -1;
+      }
+      #root-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 80% 40% at 50% 20%,
+          rgba(250, 250, 246, 0.05),
+          transparent 60%
+        );
+      }
+
+      /* Face-wrapper — Mode 1 fullscreen for the entire 27.18s.
+         Source is stored 1920x1080 landscape, BUT content is 608x1072 portrait
+         centered between 656px black side bars (iPhone vertical recording).
+         Scale 1.791 fits the 1072px content height into 1920px; translate
+         (-660.5, -4) crops the left bar away. Slight horizontal overscan
+         (~9px each side, lost beyond the 1080px viewport edge) is acceptable. */
+      #face-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: 0 0;
+        transform: scale(1.791) translate(-660.5px, -4px);
+        z-index: 0;
+      }
+      #face-video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform-origin: center center;
+        filter: contrast(1.06) saturate(1.05) brightness(0.97);
+      }
+      #face-wrapper::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 55%,
+          rgba(15, 15, 14, 0.38) 85%,
+          rgba(10, 10, 9, 0.78) 100%
+        );
+      }
+
+      .scene-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Project duration is 27.18s (file-bound; matches Whisper transcript duration). -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="26.85"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="root-bg"></div>
+
+      <!-- Face video: locked FULLSCREEN. <video> is muted; audio wired separately below. -->
+      <div id="face-wrapper">
+        <video
+          id="face-video"
+          data-start="0"
+          data-duration="26.85"
+          data-track-index="0"
+          src="assets/exea.mp4"
+          muted
+          playsinline
+        ></video>
+      </div>
+
+      <!-- Segment 1 — exea brand mark + wordmark (6.40 → 9.30) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s3-exea-brand"
+        data-composition-src="compositions/s3-exea-brand.html"
+        data-start="6.40"
+        data-duration="2.90"
+        data-track-index="2"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Segment 2 — AMD mark (callback to dreamcue) (7.95 → 9.30) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s3-amd"
+        data-composition-src="compositions/s3-amd.html"
+        data-start="7.95"
+        data-duration="1.35"
+        data-track-index="3"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Segment 3 — Audience triple build (12.45 → 15.55) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s5-audience"
+        data-composition-src="compositions/s5-audience.html"
+        data-start="12.45"
+        data-duration="3.10"
+        data-track-index="5"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Segment 4 — Comment-Exea CTA prompt (24.30 → 26.85, trimmed tail) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s8-comment-cta"
+        data-composition-src="compositions/s8-comment-cta.html"
+        data-start="24.30"
+        data-duration="2.55"
+        data-track-index="6"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Voiceover audio — sourced from exea.mp4 directly. -->
+      <audio
+        id="vo-audio"
+        data-start="0"
+        data-duration="26.85"
+        data-track-index="9"
+        data-volume="1"
+        src="assets/exea.mp4"
+      ></audio>
+
+      <!--
+        Captions, BGM, and grain are intentionally NOT wired in this build.
+        Tejas handles captions/BGM separately.
+      -->
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+
+      // Gentle 1.00 → 1.03 Ken Burns scale over 27.18s on the video element.
+      mainTl.to(
+        "#face-video",
+        { scale: 1.03, duration: 26.85, ease: "none" },
+        0
+      );
+
+      // Anchor tween — Law 10. Keeps timeline.duration() >= 27.18 even if Ken Burns is removed.
+      mainTl.to({}, { duration: 26.85 }, 0);
+      window.__timelines["main"] = mainTl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<template id="s3-catastrophic-template">
+  <div
+    data-composition-id="s3-catastrophic"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="2.55"
+  >
+    <div class="cf-anchor">
+      <div class="cf-card" id="cf-card">
+        <div class="cf-header" id="cf-header">THIS IS CALLED</div>
+        <div class="cf-hero-wrap">
+          <div class="cf-hero" id="cf-hero">
+            <span class="cf-hero-w1">CATASTROPHIC</span>
+            <span class="cf-hero-w2">
+              FORGETTING
+              <span class="cf-hero-underline" id="cf-hero-underline"></span>
+            </span>
+          </div>
+        </div>
+        <div class="cf-sub" id="cf-sub">when new training erases the old</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s3-catastrophic"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-canvas:    #0a0a09;
+        --tejas-surface:   #18181b;
+        --tejas-border:    #27272a;
+        --tejas-border-strong: #3f3f46;
+        --tejas-muted:     #71717a;
+        --tejas-dim:       #a1a1aa;
+        --tejas-soft:      #d4d4d8;
+        --tejas-paper:     #fafaf6;
+        font-family: "Geist", "Inter", sans-serif;
+      }
+      [data-composition-id="s3-catastrophic"] .cf-anchor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 140px;
+        display: flex;
+        justify-content: center;
+      }
+      [data-composition-id="s3-catastrophic"] .cf-card {
+        background: rgba(24, 24, 27, 0.86);
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 14px;
+        padding: 26px 40px 30px;
+        backdrop-filter: blur(14px) saturate(1.05);
+        -webkit-backdrop-filter: blur(14px) saturate(1.05);
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 rgba(250, 250, 246, 0.05);
+        text-align: center;
+        max-width: 940px;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s3-catastrophic"] .cf-header {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        color: var(--tejas-muted);
+        text-transform: uppercase;
+        opacity: 0;
+        will-change: opacity;
+      }
+      [data-composition-id="s3-catastrophic"] .cf-hero-wrap {
+        margin-top: 14px;
+      }
+      [data-composition-id="s3-catastrophic"] .cf-hero {
+        font-weight: 800;
+        font-size: 64px;
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+        color: var(--tejas-paper);
+        text-transform: uppercase;
+        opacity: 0;
+        text-shadow: 0 0 28px rgba(250, 250, 246, 0.12);
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s3-catastrophic"] .cf-hero-w1,
+      [data-composition-id="s3-catastrophic"] .cf-hero-w2 {
+        display: inline-block;
+      }
+      [data-composition-id="s3-catastrophic"] .cf-hero-w2 {
+        position: relative;
+      }
+      [data-composition-id="s3-catastrophic"] .cf-hero-underline {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -3px;
+        height: 3px;
+        background: var(--tejas-paper);
+        border-radius: 1px;
+        transform: scaleX(0);
+        transform-origin: left center;
+        will-change: transform;
+      }
+      [data-composition-id="s3-catastrophic"] .cf-sub {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--tejas-dim);
+        margin-top: 18px;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 2.55;
+        const tl = gsap.timeline({ paused: true });
+
+        // === Card + header + hero all fade in TOGETHER at 0.00 (no empty-card window) ===
+        tl.fromTo("#cf-card",
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.36, ease: "back.out(1.3)" },
+          0.00
+        );
+        tl.to("#cf-header",
+          { opacity: 1, duration: 0.30, ease: "power2.out" },
+          0.00
+        );
+        tl.fromTo("#cf-hero",
+          { opacity: 0, y: 6, scale: 0.96 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.3)" },
+          0.00
+        );
+
+        // === Word-landing slam pulse on "catastrophic" (global 24.32 = local 0.47) ===
+        tl.to("#cf-hero",
+          { scale: 1.05, duration: 0.16, ease: "power2.out" },
+          0.47
+        ).to("#cf-hero",
+          { scale: 1, duration: 0.22, ease: "power2.inOut" },
+          0.63
+        );
+
+        // === Underline draws under FORGETTING ===
+        tl.fromTo("#cf-hero-underline",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.34, ease: "expo.out" },
+          0.65
+        );
+
+        // === Hero word-pulse on "forgetting" (global 25.04 = local 1.19) ===
+        tl.to("#cf-hero",
+          { scale: 1.03, duration: 0.16, ease: "power2.out", transformOrigin: "50% 50%" },
+          1.19
+        ).to("#cf-hero",
+          { scale: 1, duration: 0.18, ease: "power2.in" },
+          1.35
+        );
+
+        // === Subtitle fades in ===
+        tl.fromTo("#cf-sub",
+          { y: 6, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.26, ease: "power2.out" },
+          1.55
+        );
+
+        // === Exit ===
+        tl.to("#cf-card",
+          { y: -10, opacity: 0, duration: 0.30, ease: "power2.in" },
+          2.25
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s3-catastrophic"] = tl;
+      })();
+    </script>
+  </div>
+</template>

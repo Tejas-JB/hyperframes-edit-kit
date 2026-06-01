@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Reel 7 — blind-ai</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="assets/brand-tokens.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/GeistMono.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--tejas-ink);
+        font-family: "Geist", "Inter", sans-serif;
+        color: var(--tejas-paper);
+      }
+
+      /* Root ambient — solid warm ink + soft spotlight from top-center */
+      #root-bg {
+        position: absolute;
+        inset: 0;
+        background: var(--tejas-ink);
+        z-index: -1;
+      }
+      #root-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 80% 40% at 50% 18%,
+          rgba(250, 250, 246, 0.05),
+          transparent 60%
+        );
+      }
+
+      /* Face-wrapper — Mode 1 fullscreen for the entire 27.08s.
+         Source is stored 1920x1080 landscape, BUT content is a 608x1080 portrait
+         strip centered between 656px black side bars (iPhone vertical recording;
+         cropdetect = crop=608:1080:656:0).
+         scale(1.7778) fits the 1080px content height into 1920px and the 608px
+         content width into ~1081px; translate(-656,0) crops the left bar away.
+         Crop lives on the (untimed) wrapper; Ken Burns scales the <video> itself
+         (a transform, not width/height) so the two never conflict. */
+      #face-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: 0 0;
+        transform: scale(1.7778) translate(-656px, 0px);
+        z-index: 0;
+      }
+      #face-video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform-origin: center center;
+        filter: contrast(1.06) saturate(1.05) brightness(0.97);
+      }
+
+      /* Viewport-aligned grounding fade. Tejas disliked the dark corner shadows
+         from a centered radial vignette (corners are always a radial's darkest
+         points), so the radial + top band are removed. Only a whisper-soft fade
+         at the very bottom edge remains, to ground the shirt — no top-corner
+         darkening, no edge shadows. Sits above the face, below overlays. */
+      #frame-vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        background: linear-gradient(
+          to top,
+          rgba(10, 10, 9, 0.28) 0%,
+          rgba(10, 10, 9, 0.0) 16%
+        );
+      }
+
+      .scene-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Project duration is 27.08s (file-bound; matches Whisper transcript last-word end). -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="27.08"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="root-bg"></div>
+
+      <!-- Face video: locked FULLSCREEN. <video> is muted; audio wired separately below. -->
+      <div id="face-wrapper">
+        <video
+          id="face-video"
+          data-start="0"
+          data-duration="27.08"
+          data-track-index="0"
+          src="assets/talent.mp4"
+          muted
+          playsinline
+        ></video>
+      </div>
+
+      <!-- Edge + top vignette (decorative, full-duration) -->
+      <div id="frame-vignette"></div>
+
+      <!-- Beat 1 — HOOK "BLIND" (0.45 → 2.40) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s1-hook"
+        data-composition-src="compositions/s1-hook.html"
+        data-start="0.45"
+        data-duration="1.95"
+        data-track-index="2"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Beat 2 — Sensory compensation triple (4.70 → 8.00) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s2-compensation"
+        data-composition-src="compositions/s2-compensation.html"
+        data-start="4.70"
+        data-duration="3.30"
+        data-track-index="3"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Beat 3 — Modality lesion on Qwen vision pathway (8.10 → 11.30) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s3-lesion"
+        data-composition-src="compositions/s3-lesion.html"
+        data-start="8.10"
+        data-duration="3.20"
+        data-track-index="4"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Beat 4 — Constraint chip (11.45 → 12.95) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s4-noprompt"
+        data-composition-src="compositions/s4-noprompt.html"
+        data-start="11.45"
+        data-duration="1.50"
+        data-track-index="5"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Beat 5 — Vision token stream suppressed (13.25 → 16.10) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s5-suppress"
+        data-composition-src="compositions/s5-suppress.html"
+        data-start="13.25"
+        data-duration="2.85"
+        data-track-index="6"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Beat 6 — RECALL: BASE 72% vs BLIND 98% (16.55 → 21.10) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s6-recall"
+        data-composition-src="compositions/s6-recall.html"
+        data-start="16.55"
+        data-duration="4.55"
+        data-track-index="7"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Beat 7 — Teaser "next ▸ AI dyslexia" (25.80 → 27.00) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s8-teaser"
+        data-composition-src="compositions/s8-teaser.html"
+        data-start="25.80"
+        data-duration="1.20"
+        data-track-index="8"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Voiceover audio — sourced from talent.mp4 directly. -->
+      <audio
+        id="vo-audio"
+        data-start="0"
+        data-duration="27.08"
+        data-track-index="9"
+        data-volume="1"
+        src="assets/talent.mp4"
+      ></audio>
+
+      <!--
+        Captions, BGM, and grain are intentionally NOT wired in this build.
+        Tejas handles captions/BGM separately (matches kv-caching / dreamcue / exea).
+      -->
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+
+      // Gentle 1.00 → 1.03 Ken Burns scale over the full run on the video element.
+      mainTl.to("#face-video", { scale: 1.03, duration: 27.08, ease: "none" }, 0);
+
+      // Anchor tween — Law 10. Keeps timeline.duration() >= 27.08.
+      mainTl.to({}, { duration: 27.08 }, 0);
+      window.__timelines["main"] = mainTl;
+    </script>
+  </body>
+</html>

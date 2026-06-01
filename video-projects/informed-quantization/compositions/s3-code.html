@@ -1,0 +1,177 @@
+<template id="s3-code-template">
+  <div
+    data-composition-id="s3-code"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="6.2"
+  >
+    <div class="s3-card" id="s3-card">
+      <div class="s3-card-rail"></div>
+
+      <pre class="s3-code"><div class="s3-line"><span class="ck-c"># hessian-informed weight quantization (gptq)</span></div><div class="s3-line"><span class="ck-id">H</span>        <span class="ck-op">=</span> <span class="ck-num">2.0</span> <span class="ck-op">*</span> <span class="ck-id">X</span> <span class="ck-op">@</span> <span class="ck-id">X</span><span class="ck-op">.</span><span class="ck-id">T</span> <span class="ck-op">/</span> <span class="ck-id">X</span><span class="ck-op">.</span><span class="ck-id">shape</span><span class="ck-op">[</span><span class="ck-num">1</span><span class="ck-op">]</span></div><div class="s3-line"><span class="ck-id">H</span><span class="ck-op">[</span><span class="ck-id">diag</span><span class="ck-op">]</span>  <span class="ck-op">+=</span> <span class="ck-num">0.01</span> <span class="ck-op">*</span> <span class="ck-id">H</span><span class="ck-op">.</span><span class="ck-fn">diag</span><span class="ck-op">().</span><span class="ck-fn">mean</span><span class="ck-op">()</span></div><div class="s3-line"><span class="ck-id">L</span>        <span class="ck-op">=</span> <span class="ck-fn">cholesky</span><span class="ck-op">(</span><span class="ck-fn">inverse</span><span class="ck-op">(</span><span class="ck-id">H</span><span class="ck-op">))</span></div><div class="s3-line"><span class="ck-kw">for</span> <span class="ck-id">i</span> <span class="ck-kw">in</span> <span class="ck-fn">range</span><span class="ck-op">(</span><span class="ck-id">d</span><span class="ck-op">):</span></div><div class="s3-line">    <span class="ck-id">W_q</span><span class="ck-op">[:,</span> <span class="ck-id">i</span><span class="ck-op">]</span> <span class="ck-op">=</span> <span class="ck-fn">quantize</span><span class="ck-op">(</span><span class="ck-id">W</span><span class="ck-op">[:,</span> <span class="ck-id">i</span><span class="ck-op">]</span> <span class="ck-op">/</span> <span class="ck-id">L</span><span class="ck-op">[</span><span class="ck-id">i</span><span class="ck-op">,</span> <span class="ck-id">i</span><span class="ck-op">],</span> <span class="ck-hl">bits<span class="ck-op">=</span><span class="ck-num">4</span><span class="hl-line" id="bits4-hl"></span></span><span class="ck-op">)</span></div></pre>
+    </div>
+
+    <style>
+      [data-composition-id="s3-code"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-canvas:    #0a0a09;
+        --tejas-surface:   #18181b;
+        --tejas-border:    #27272a;
+        --tejas-muted:     #71717a;
+        --tejas-dim:       #a1a1aa;
+        --tejas-soft:      #d4d4d8;
+        --tejas-paper:     #fafaf6;
+      }
+
+      [data-composition-id="s3-code"] .s3-card {
+        position: absolute;
+        left: 36px;
+        right: 36px;
+        bottom: 100px;
+        background: rgba(24, 24, 27, 0.94);
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 14px;
+        padding: 28px 36px;
+        backdrop-filter: blur(14px) saturate(1.05);
+        -webkit-backdrop-filter: blur(14px) saturate(1.05);
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 rgba(250, 250, 246, 0.05);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+
+      /* Vertical paper rail on the left edge — code-block tradition */
+      [data-composition-id="s3-code"] .s3-card-rail {
+        position: absolute;
+        left: 0;
+        top: 14%;
+        bottom: 14%;
+        width: 2px;
+        background: var(--tejas-paper);
+        opacity: 0.55;
+        border-radius: 1px;
+        transform: scaleY(0);
+        transform-origin: top center;
+        will-change: transform;
+      }
+
+      [data-composition-id="s3-code"] .s3-code {
+        margin: 0;
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.65;
+        color: var(--tejas-soft);
+        white-space: pre;
+      }
+
+      [data-composition-id="s3-code"] .s3-line {
+        position: relative;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+
+      /* === Token colors === */
+      [data-composition-id="s3-code"] .ck-c {
+        color: var(--tejas-muted);
+        font-style: italic;
+      }
+      [data-composition-id="s3-code"] .ck-kw {
+        color: var(--tejas-paper);
+        font-weight: 700;
+      }
+      [data-composition-id="s3-code"] .ck-id {
+        color: var(--tejas-paper);
+      }
+      [data-composition-id="s3-code"] .ck-fn {
+        color: var(--tejas-soft);
+      }
+      [data-composition-id="s3-code"] .ck-op {
+        color: var(--tejas-dim);
+      }
+      [data-composition-id="s3-code"] .ck-num {
+        color: var(--tejas-soft);
+      }
+
+      /* Inline highlight target — `bits=4` on the last line, with underline child */
+      [data-composition-id="s3-code"] .ck-hl {
+        position: relative;
+        color: var(--tejas-paper);
+        font-weight: 700;
+      }
+      [data-composition-id="s3-code"] .hl-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -3px;
+        height: 2px;
+        background: var(--tejas-paper);
+        transform: scaleX(0);
+        transform-origin: left center;
+        will-change: transform;
+        border-radius: 1px;
+        display: block;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 6.2;
+        const tl = gsap.timeline({ paused: true });
+
+        // === Card slides up at 0.00 ===
+        tl.fromTo("#s3-card",
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.34, ease: "back.out(1.3)" },
+          0.00
+        );
+
+        // === Left rail draws at 0.20 ===
+        tl.fromTo("[data-composition-id='s3-code'] .s3-card-rail",
+          { scaleY: 0 },
+          { scaleY: 1, duration: 0.36, ease: "expo.out" },
+          0.20
+        );
+
+        // === Comment line fades in at 0.35 ===
+        tl.fromTo("[data-composition-id='s3-code'] .s3-line:nth-child(1)",
+          { y: 6, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.18, ease: "power2.out" },
+          0.35
+        );
+
+        // === Code lines (5) stagger in at 0.50 ===
+        tl.fromTo(
+          "[data-composition-id='s3-code'] .s3-line:nth-child(n+2)",
+          { y: 4, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.18, ease: "power2.out", stagger: 0.32 },
+          0.50
+        );
+
+        // === Underline draws under bits=4 at 4.81 (= global 29.31, on "quantization") ===
+        tl.fromTo("#bits4-hl",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.30, ease: "expo.out" },
+          4.81
+        );
+
+        // === Card exits at 5.85 ===
+        tl.to("#s3-card",
+          { y: -10, opacity: 0, duration: 0.30, ease: "power2.in" },
+          5.85
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s3-code"] = tl;
+      })();
+    </script>
+  </div>
+</template>

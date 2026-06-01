@@ -1,0 +1,209 @@
+<template id="s3-lesion-template">
+  <div
+    data-composition-id="s3-lesion"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="3.20"
+  >
+    <div class="les-anchor">
+      <div class="les-card" id="les-card">
+        <div class="les-inputs">
+          <div class="lnode" id="les-vision">
+            vision
+            <svg class="les-strike" viewBox="0 0 170 64" preserveAspectRatio="none">
+              <line id="les-strike-line" x1="10" y1="54" x2="160" y2="10" />
+            </svg>
+          </div>
+          <div class="lnode" id="les-text">text</div>
+        </div>
+
+        <svg class="les-connect" viewBox="0 0 400 72" preserveAspectRatio="none">
+          <path id="les-edge-vision" d="M105,2 C105,42 200,30 200,70" />
+          <path id="les-edge-text" d="M295,2 C295,42 200,30 200,70" />
+        </svg>
+
+        <div class="lnode lnode--hero" id="les-qwen">Qwen</div>
+
+        <div class="les-term" id="les-term">MODALITY&nbsp;&nbsp;LESION</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s3-lesion"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-surface: #18181b;
+        --tejas-border: #27272a;
+        --tejas-border-strong: #3f3f46;
+        --tejas-muted: #71717a;
+        --tejas-soft: #d4d4d8;
+        --tejas-paper: #fafaf6;
+        font-family: "Geist", "Inter", sans-serif;
+        color: var(--tejas-paper);
+      }
+      [data-composition-id="s3-lesion"] .les-anchor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100px;
+        display: flex;
+        justify-content: center;
+      }
+      [data-composition-id="s3-lesion"] .les-card {
+        background: rgba(24, 24, 27, 0.84);
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 16px;
+        padding: 28px 60px 26px;
+        backdrop-filter: blur(14px) saturate(1.05);
+        -webkit-backdrop-filter: blur(14px) saturate(1.05);
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(250, 250, 246, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s3-lesion"] .les-inputs {
+        display: flex;
+        gap: 90px;
+        justify-content: center;
+      }
+      [data-composition-id="s3-lesion"] .lnode {
+        position: relative;
+        border: 1.5px solid var(--tejas-border-strong);
+        background: rgba(250, 250, 246, 0.05);
+        border-radius: 9px;
+        padding: 12px 26px;
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 31px;
+        line-height: 1;
+        color: var(--tejas-paper);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s3-lesion"] .lnode--hero {
+        background: var(--tejas-paper);
+        color: var(--tejas-ink, #0f0f0e);
+        border-color: var(--tejas-paper);
+        font-weight: 700;
+        padding: 12px 34px;
+      }
+      [data-composition-id="s3-lesion"] .les-strike {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+      }
+      [data-composition-id="s3-lesion"] .les-strike line {
+        stroke: var(--tejas-paper);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-dasharray: 220;
+        stroke-dashoffset: 220;
+      }
+      [data-composition-id="s3-lesion"] .les-connect {
+        width: 400px;
+        height: 72px;
+        margin: 2px 0 6px;
+        overflow: visible;
+      }
+      [data-composition-id="s3-lesion"] .les-connect path {
+        fill: none;
+        stroke: var(--tejas-border-strong);
+        stroke-width: 2;
+        stroke-dasharray: 200;
+        stroke-dashoffset: 200;
+      }
+      [data-composition-id="s3-lesion"] .les-term {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 22px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--tejas-muted);
+        margin-top: 16px;
+        opacity: 0;
+        will-change: opacity;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 3.20;
+        const tl = gsap.timeline({ paused: true });
+        // Clip starts at global 8.10. Word landings (local):
+        //   "Qwen"            8.34 = 0.24
+        //   "modality lesion" 9.25 = 1.15
+        //   "vision pathways" 10.39 = 2.29
+
+        // Card in
+        tl.fromTo("#les-card",
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.32, ease: "back.out(1.3)" },
+          0.02
+        );
+        // Input nodes
+        tl.fromTo(["#les-vision", "#les-text"],
+          { opacity: 0, y: 10, scale: 0.94 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(1.3)", stagger: 0.08 },
+          0.10
+        );
+        // Connectors draw
+        tl.fromTo(["#les-edge-vision", "#les-edge-text"],
+          { strokeDashoffset: 200 },
+          { strokeDashoffset: 0, duration: 0.45, ease: "power2.out", stagger: 0.08 },
+          0.18
+        );
+        // Qwen node lands on the word "Qwen"
+        tl.fromTo("#les-qwen",
+          { opacity: 0, y: 10, scale: 0.92 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.4)" },
+          0.24
+        );
+
+        // Term label on "modality lesion"
+        tl.fromTo("#les-term",
+          { opacity: 0, y: 6 },
+          { opacity: 1, y: 0, duration: 0.26, ease: "power2.out" },
+          1.15
+        );
+        // The lesion strike draws across the vision node
+        tl.fromTo("#les-strike-line",
+          { strokeDashoffset: 220 },
+          { strokeDashoffset: 0, duration: 0.42, ease: "expo.out" },
+          1.30
+        );
+
+        // On "vision pathways" — the vision node + its edge dim out (lesioned)
+        tl.to("#les-vision",
+          { color: "var(--tejas-muted)", borderColor: "var(--tejas-border)", opacity: 0.55, duration: 0.40, ease: "power2.out" },
+          2.29
+        );
+        tl.to("#les-edge-vision",
+          { stroke: "var(--tejas-border)", opacity: 0.5, duration: 0.40, ease: "power2.out" },
+          2.29
+        );
+
+        // Exit (global 11.30 = local 3.20)
+        tl.to("#les-card",
+          { y: -10, opacity: 0, duration: 0.26, ease: "power2.in" },
+          2.92
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s3-lesion"] = tl;
+      })();
+    </script>
+  </div>
+</template>

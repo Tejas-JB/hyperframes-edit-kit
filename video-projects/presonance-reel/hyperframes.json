@@ -1,0 +1,8 @@
+{
+  "registry": "https://hyperframes.heygen.com",
+  "paths": {
+    "compositions": "compositions",
+    "assets": "assets",
+    "renders": "renders"
+  }
+}

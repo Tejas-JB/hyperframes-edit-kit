@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Reel 5 — dreamcue (TMR for LLMs)</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="assets/brand-tokens.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/GeistMono.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--tejas-ink);
+        font-family: "Geist", "Inter", sans-serif;
+        color: var(--tejas-paper);
+      }
+
+      /* Root ambient fallback — solid warm ink + soft spotlight from top-center */
+      #root-bg {
+        position: absolute;
+        inset: 0;
+        background: var(--tejas-ink);
+        z-index: -1;
+      }
+      #root-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 80% 40% at 50% 20%,
+          rgba(250, 250, 246, 0.05),
+          transparent 60%
+        );
+      }
+
+      /* Face-wrapper locked FULLSCREEN for full duration (Mode 1).
+         Source is 1920x1080 landscape; scale 1.7778 + translate -1166.5px center-crops
+         horizontally to fill the 1080x1920 frame. See MOTION_PHILOSOPHY §2.1. */
+      #face-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: 0 0;
+        transform: translate(-1166.5px, 0) scale(1.7778);
+        z-index: 0;
+      }
+      #face-video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform-origin: center center;
+        filter: contrast(1.06) saturate(1.05) brightness(0.97);
+      }
+      #face-wrapper::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 55%,
+          rgba(15, 15, 14, 0.38) 85%,
+          rgba(10, 10, 9, 0.78) 100%
+        );
+      }
+
+      .scene-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Project duration is 50.48s (file-bound; matches Whisper transcript duration). -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="50.48"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="root-bg"></div>
+
+      <!-- Face video: locked FULLSCREEN. <video> is muted; audio wired separately below. -->
+      <div id="face-wrapper">
+        <video
+          id="face-video"
+          data-start="0"
+          data-duration="50.48"
+          data-track-index="0"
+          src="assets/dreamcue.mp4"
+          muted
+          playsinline
+        ></video>
+      </div>
+
+      <!-- (Segment 1 "17 YRS" credential chip removed per Tejas feedback) -->
+
+      <!-- Segment 2 — AMD compute-partner mark (0.85 → 3.50) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s1-amd"
+        data-composition-src="compositions/s1-amd.html"
+        data-start="0.85"
+        data-duration="2.65"
+        data-track-index="2"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Segment 3 — dreamcue wordmark slam on "dreams" (4.05 → 6.50) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s1-dreamcue"
+        data-composition-src="compositions/s1-dreamcue.html"
+        data-start="4.05"
+        data-duration="2.45"
+        data-track-index="3"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Segment 4 — TMR brain mechanism diagram (12.40 → 17.40) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s2-tmr"
+        data-composition-src="compositions/s2-tmr.html"
+        data-start="12.40"
+        data-duration="5.00"
+        data-track-index="4"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Segment 5 — CATASTROPHIC FORGETTING label card (23.85 → 26.40) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s3-catastrophic"
+        data-composition-src="compositions/s3-catastrophic.html"
+        data-start="23.85"
+        data-duration="2.55"
+        data-track-index="5"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Segment 6 — Method spec card 600 / 20% / 2000 (27.40 → 33.40) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s4-method"
+        data-composition-src="compositions/s4-method.html"
+        data-start="27.40"
+        data-duration="6.00"
+        data-track-index="6"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Segment 7 — Weighted replay code snippet (33.55 → 38.45) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s4-replay-code"
+        data-composition-src="compositions/s4-replay-code.html"
+        data-start="33.55"
+        data-duration="4.90"
+        data-track-index="7"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Segment 8 — Native retention curve (38.20 → 46.50) -->
+      <div
+        class="scene-layer"
+        data-composition-id="s5-curve"
+        data-composition-src="compositions/s5-curve.html"
+        data-start="38.20"
+        data-duration="8.30"
+        data-track-index="8"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Voiceover audio — sourced from dreamcue.mp4 directly (no separate clean WAV). -->
+      <audio
+        id="vo-audio"
+        data-start="0"
+        data-duration="50.48"
+        data-track-index="9"
+        data-volume="1"
+        src="assets/dreamcue.mp4"
+      ></audio>
+
+      <!--
+        Captions, BGM, and grain are intentionally NOT wired in this build.
+        Tejas handles captions/BGM separately; grain explicitly opted-out for this reel.
+      -->
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+
+      // Ken Burns — gentle 1.00 → 1.03 zoom over 50.48s on the video element.
+      // Transform-only (scale), so safe to apply directly to <video>.
+      mainTl.to(
+        "#face-video",
+        { scale: 1.03, duration: 50.48, ease: "none" },
+        0
+      );
+
+      // Anchor tween — Law 10. Keeps timeline.duration() >= 50.48 even if Ken Burns is removed.
+      mainTl.to({}, { duration: 50.48 }, 0);
+      window.__timelines["main"] = mainTl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,166 @@
+<template id="s2-compensation-template">
+  <div
+    data-composition-id="s2-compensation"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="3.30"
+  >
+    <div class="comp-anchor">
+      <div class="comp-card" id="comp-card">
+        <div class="comp-label" id="comp-label">WHEN SIGHT IS LOST</div>
+        <div class="comp-row" id="comp-row-1">
+          <span class="comp-tick"></span>
+          <span class="comp-word">HEARING</span>
+        </div>
+        <div class="comp-row" id="comp-row-2">
+          <span class="comp-tick"></span>
+          <span class="comp-word">MEMORY</span>
+        </div>
+        <div class="comp-row" id="comp-row-3">
+          <span class="comp-tick"></span>
+          <span class="comp-word">LANGUAGE</span>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s2-compensation"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-surface: #18181b;
+        --tejas-border: #27272a;
+        --tejas-border-strong: #3f3f46;
+        --tejas-muted: #71717a;
+        --tejas-soft: #d4d4d8;
+        --tejas-paper: #fafaf6;
+        font-family: "Geist", "Inter", sans-serif;
+        color: var(--tejas-paper);
+      }
+      [data-composition-id="s2-compensation"] .comp-anchor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 96px;
+        display: flex;
+        justify-content: center;
+      }
+      [data-composition-id="s2-compensation"] .comp-card {
+        background: rgba(24, 24, 27, 0.82);
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 16px;
+        padding: 26px 52px 28px;
+        backdrop-filter: blur(14px) saturate(1.05);
+        -webkit-backdrop-filter: blur(14px) saturate(1.05);
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(250, 250, 246, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 560px;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s2-compensation"] .comp-label {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 21px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--tejas-muted);
+        margin-bottom: 20px;
+        opacity: 0;
+        will-change: opacity;
+      }
+      [data-composition-id="s2-compensation"] .comp-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin: 9px 0;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s2-compensation"] .comp-tick {
+        flex: 0 0 auto;
+        width: 26px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--tejas-paper);
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+      [data-composition-id="s2-compensation"] .comp-word {
+        font-weight: 800;
+        font-size: 58px;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        color: var(--tejas-paper);
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 3.30;
+        const tl = gsap.timeline({ paused: true });
+        // Clip starts at global 4.70. Word landings (local):
+        //   "hearing"  5.45 = 0.75
+        //   "memory"   6.24 = 1.54
+        //   "language" 7.16 = 2.46
+
+        // Card + label lead-in (empty card on "they develop")
+        tl.fromTo("#comp-card",
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.30, ease: "back.out(1.3)" },
+          0.05
+        );
+        tl.fromTo("#comp-label",
+          { opacity: 0, y: 6 },
+          { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" },
+          0.15
+        );
+
+        const rows = [
+          { row: "#comp-row-1", t: 0.75 },
+          { row: "#comp-row-2", t: 1.54 },
+          { row: "#comp-row-3", t: 2.46 },
+        ];
+        rows.forEach(({ row, t }) => {
+          tl.fromTo(row,
+            { opacity: 0, x: -12 },
+            { opacity: 1, x: 0, duration: 0.26, ease: "back.out(1.4)" },
+            t
+          );
+          tl.fromTo(row + " .comp-tick",
+            { scaleX: 0 },
+            { scaleX: 1, duration: 0.24, ease: "expo.out" },
+            t + 0.04
+          );
+        });
+
+        // Land the third with a small scale pulse (rule of threes)
+        tl.to("#comp-row-3",
+          { scale: 1.03, duration: 0.16, ease: "back.out(1.5)", transformOrigin: "0% 50%" },
+          2.50
+        ).to("#comp-row-3",
+          { scale: 1, duration: 0.20, ease: "power2.inOut" },
+          2.66
+        );
+
+        // Exit before the next breath (global 8.00 = local 3.30)
+        tl.to("#comp-card",
+          { y: -10, opacity: 0, duration: 0.28, ease: "power2.in" },
+          3.00
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s2-compensation"] = tl;
+      })();
+    </script>
+  </div>
+</template>

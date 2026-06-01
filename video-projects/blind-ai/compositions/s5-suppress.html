@@ -1,0 +1,202 @@
+<template id="s5-suppress-template">
+  <div
+    data-composition-id="s5-suppress"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="2.85"
+  >
+    <div class="sup-anchor">
+      <div class="sup-card" id="sup-card">
+        <div class="sup-label" id="sup-label">VISION TOKEN STREAM</div>
+        <div class="sup-stream" id="sup-stream">
+          <span class="tok"><span class="g-img">[img]</span><span class="g-void">&#8709;</span></span>
+          <span class="tok"><span class="g-img">[img]</span><span class="g-void">&#8709;</span></span>
+          <span class="tok"><span class="g-img">[img]</span><span class="g-void">&#8709;</span></span>
+          <span class="tok"><span class="g-img">[img]</span><span class="g-void">&#8709;</span></span>
+          <span class="tok"><span class="g-img">[img]</span><span class="g-void">&#8709;</span></span>
+          <span class="tok"><span class="g-img">[img]</span><span class="g-void">&#8709;</span></span>
+          <span class="tok"><span class="g-img">[img]</span><span class="g-void">&#8709;</span></span>
+          <span class="tok"><span class="g-img">[img]</span><span class="g-void">&#8709;</span></span>
+          <span class="sup-strike" id="sup-strike"></span>
+        </div>
+        <div class="sup-caption" id="sup-caption">suppressed during inference</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s5-suppress"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-surface: #18181b;
+        --tejas-border: #27272a;
+        --tejas-border-strong: #3f3f46;
+        --tejas-muted: #71717a;
+        --tejas-dim: #a1a1aa;
+        --tejas-paper: #fafaf6;
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        color: var(--tejas-paper);
+      }
+      [data-composition-id="s5-suppress"] .sup-anchor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 118px;
+        display: flex;
+        justify-content: center;
+      }
+      [data-composition-id="s5-suppress"] .sup-card {
+        background: rgba(24, 24, 27, 0.84);
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 16px;
+        padding: 24px 40px 22px;
+        backdrop-filter: blur(14px) saturate(1.05);
+        -webkit-backdrop-filter: blur(14px) saturate(1.05);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(250, 250, 246, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s5-suppress"] .sup-label {
+        font-weight: 500;
+        font-size: 20px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--tejas-muted);
+        margin-bottom: 18px;
+        opacity: 0;
+        will-change: opacity;
+      }
+      [data-composition-id="s5-suppress"] .sup-stream {
+        position: relative;
+        display: flex;
+        gap: 10px;
+      }
+      [data-composition-id="s5-suppress"] .tok {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 70px;
+        height: 56px;
+        padding: 0 6px;
+        border: 1.5px solid var(--tejas-border-strong);
+        background: rgba(250, 250, 246, 0.05);
+        border-radius: 7px;
+        font-weight: 500;
+        font-size: 26px;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s5-suppress"] .g-img { color: var(--tejas-paper); will-change: opacity; }
+      [data-composition-id="s5-suppress"] .g-void {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        color: var(--tejas-muted);
+        opacity: 0;
+        will-change: opacity;
+      }
+      [data-composition-id="s5-suppress"] .sup-strike {
+        position: absolute;
+        top: 50%;
+        left: -6px;
+        right: -6px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--tejas-paper);
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+      [data-composition-id="s5-suppress"] .sup-caption {
+        font-weight: 500;
+        font-size: 21px;
+        letter-spacing: 0.04em;
+        color: var(--tejas-dim);
+        margin-top: 18px;
+        opacity: 0;
+        will-change: opacity;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 2.85;
+        const root = document.querySelector('[data-composition-id="s5-suppress"]');
+        const cells = root.querySelectorAll(".tok");
+        const tl = gsap.timeline({ paused: true });
+        // Clip starts at global 13.25. Word landings (local):
+        //   "intercepted"         13.25 = 0.00
+        //   "vision token stream" 13.94 = 0.69
+        //   "suppressed"          14.95 = 1.70
+        //   "during inference"    15.50 = 2.25
+
+        tl.fromTo("#sup-card",
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.30, ease: "back.out(1.3)" },
+          0.04
+        );
+        tl.fromTo("#sup-label",
+          { opacity: 0, y: 6 },
+          { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" },
+          0.12
+        );
+
+        // Tokens stream in left→right on "vision token stream"
+        tl.fromTo(cells,
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.22, ease: "power2.out", stagger: 0.05 },
+          0.55
+        );
+
+        // Suppression on "suppressed": strike sweep + each cell collapses [img] → ∅
+        tl.fromTo("#sup-strike",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.42, ease: "expo.out" },
+          1.70
+        );
+        cells.forEach((cell, i) => {
+          const t = 1.70 + i * 0.045;
+          tl.to(cell,
+            { borderColor: "var(--tejas-border)", scale: 0.9, duration: 0.22, ease: "power2.in" },
+            t
+          );
+          tl.to(cell.querySelector(".g-img"),
+            { opacity: 0, duration: 0.16, ease: "power2.in" },
+            t
+          );
+          tl.to(cell.querySelector(".g-void"),
+            { opacity: 1, duration: 0.16, ease: "power2.out" },
+            t + 0.04
+          );
+        });
+
+        // Caption on "during inference"
+        tl.fromTo("#sup-caption",
+          { opacity: 0, y: 6 },
+          { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" },
+          2.25
+        );
+
+        // Exit (global 16.10 = local 2.85)
+        tl.to("#sup-card",
+          { y: -10, opacity: 0, duration: 0.24, ease: "power2.in" },
+          2.58
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s5-suppress"] = tl;
+      })();
+    </script>
+  </div>
+</template>

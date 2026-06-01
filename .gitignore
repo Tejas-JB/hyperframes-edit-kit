@@ -51,3 +51,11 @@ raw-media/
 # Brainstorming mockups (visual companion)
 .superpowers/
 
+# Studio-generated caches (regenerate automatically on preview/render)
+**/.thumbnails/
+**/.waveform-cache/
+
+# Stray scratch at workspace root (not part of the kit)
+/transcript.json
+/videoplayback.mp4_presonance_report.pdf
+

@@ -1,0 +1,132 @@
+<template id="s1-hook-template">
+  <div
+    data-composition-id="s1-hook"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="1.95"
+  >
+    <div class="hook-anchor">
+      <div class="hook-card" id="hook-card">
+        <div class="hook-word" id="hook-word">BLIND</div>
+        <div class="hook-rule" id="hook-rule"></div>
+        <div class="hook-kicker" id="hook-kicker">THE RESULTS ARE INSANE</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s1-hook"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-surface: #18181b;
+        --tejas-border: #27272a;
+        --tejas-border-strong: #3f3f46;
+        --tejas-muted: #71717a;
+        --tejas-paper: #fafaf6;
+        font-family: "Geist", "Inter", sans-serif;
+        color: var(--tejas-paper);
+      }
+      [data-composition-id="s1-hook"] .hook-anchor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 120px;
+        display: flex;
+        justify-content: center;
+      }
+      [data-composition-id="s1-hook"] .hook-card {
+        background: rgba(10, 10, 9, 0.74);
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 18px;
+        padding: 26px 56px 24px;
+        backdrop-filter: blur(14px) saturate(1.05);
+        -webkit-backdrop-filter: blur(14px) saturate(1.05);
+        box-shadow:
+          0 24px 64px rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 rgba(250, 250, 246, 0.06);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s1-hook"] .hook-word {
+        font-weight: 900;
+        font-size: 138px;
+        line-height: 0.92;
+        letter-spacing: -0.045em;
+        color: var(--tejas-paper);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s1-hook"] .hook-rule {
+        width: 100%;
+        height: 2px;
+        background: var(--tejas-paper);
+        margin: 16px 0 0;
+        transform: scaleX(0);
+        transform-origin: center;
+        will-change: transform;
+      }
+      [data-composition-id="s1-hook"] .hook-kicker {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 23px;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--tejas-muted);
+        margin-top: 14px;
+        opacity: 0;
+        will-change: opacity;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 1.95;
+        const tl = gsap.timeline({ paused: true });
+        // Clip starts at global 0.45. Word landings (local):
+        //   "blind"  0.61 = 0.16
+        //   "insane" 1.81 = 1.36
+
+        // Card frame in just before the word lands
+        tl.fromTo("#hook-card",
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.26, ease: "back.out(1.3)" },
+          0.02
+        );
+        // BLIND lands on the spoken word
+        tl.fromTo("#hook-word",
+          { y: 18, opacity: 0, scale: 0.92 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.4)" },
+          0.16
+        );
+        tl.fromTo("#hook-rule",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.30, ease: "expo.out" },
+          0.30
+        );
+        // Kicker arrives on "insane"
+        tl.fromTo("#hook-kicker",
+          { opacity: 0, y: 6 },
+          { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" },
+          1.36
+        );
+
+        // Exit — overlay fades out (face continues underneath)
+        tl.to("#hook-card",
+          { y: -10, opacity: 0, duration: 0.24, ease: "power2.in" },
+          1.66
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s1-hook"] = tl;
+      })();
+    </script>
+  </div>
+</template>

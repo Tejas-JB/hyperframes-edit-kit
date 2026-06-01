@@ -1,0 +1,151 @@
+<template id="s1-dreamcue-template">
+  <div
+    data-composition-id="s1-dreamcue"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="2.45"
+  >
+    <div class="dc-anchor">
+      <div class="dc-card" id="dc-block">
+        <div class="dc-wordmark" id="dc-wordmark">dreamcue</div>
+        <div class="dc-rule" id="dc-rule"></div>
+        <div class="dc-sub" id="dc-sub">dream &middot; cue &middot; replay</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s1-dreamcue"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-canvas:    #0a0a09;
+        --tejas-surface:   #18181b;
+        --tejas-border:    #27272a;
+        --tejas-border-strong: #3f3f46;
+        --tejas-muted:     #71717a;
+        --tejas-dim:       #a1a1aa;
+        --tejas-soft:      #d4d4d8;
+        --tejas-paper:     #fafaf6;
+        font-family: "Geist", "Inter", sans-serif;
+      }
+      [data-composition-id="s1-dreamcue"] .dc-anchor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 120px;
+        display: flex;
+        justify-content: center;
+      }
+      [data-composition-id="s1-dreamcue"] .dc-card {
+        background: rgba(24, 24, 27, 0.86);
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 14px;
+        padding: 30px 56px 34px;
+        backdrop-filter: blur(14px) saturate(1.05);
+        -webkit-backdrop-filter: blur(14px) saturate(1.05);
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(250, 250, 246, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s1-dreamcue"] .dc-wordmark {
+        font-style: italic;
+        font-weight: 800;
+        font-size: 148px;
+        line-height: 1;
+        letter-spacing: -0.045em;
+        color: var(--tejas-paper);
+        opacity: 0;
+        text-shadow: 0 0 32px rgba(250, 250, 246, 0.14);
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s1-dreamcue"] .dc-rule {
+        width: 280px;
+        height: 1.5px;
+        background: var(--tejas-border-strong);
+        margin: 22px 0 14px;
+        transform: scaleX(0);
+        transform-origin: center center;
+        will-change: transform;
+      }
+      [data-composition-id="s1-dreamcue"] .dc-sub {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        color: var(--tejas-muted);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 2.45;
+        const tl = gsap.timeline({ paused: true });
+
+        // === Card + wordmark fade in TOGETHER at local 0.00 (no empty-card window) ===
+        tl.fromTo("#dc-block",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.30, ease: "back.out(1.3)" },
+          0.00
+        );
+        tl.fromTo("#dc-wordmark",
+          { opacity: 0, y: 6, scale: 0.96 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(1.3)" },
+          0.00
+        );
+
+        // === Word-landing slam pulse on "dreams" (global 4.32 = local 0.27) ===
+        tl.to("#dc-wordmark",
+          { scale: 1.08, duration: 0.18, ease: "back.out(1.5)" },
+          0.27
+        ).to("#dc-wordmark",
+          { scale: 1, duration: 0.26, ease: "power2.inOut" },
+          0.45
+        );
+
+        // === Hairline rule draws (center-out) ===
+        tl.fromTo("#dc-rule",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.34, ease: "expo.out" },
+          0.73
+        );
+
+        // === Subtitle fades in ===
+        tl.fromTo("#dc-sub",
+          { y: 8, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.26, ease: "power2.out" },
+          0.92
+        );
+
+        // === Subtle settle pulse ===
+        tl.to("#dc-block",
+          { scale: 1.025, duration: 0.18, ease: "sine.inOut", transformOrigin: "50% 50%" },
+          1.15
+        ).to("#dc-block",
+          { scale: 1, duration: 0.20, ease: "sine.inOut" },
+          1.33
+        );
+
+        // === Exit ===
+        tl.to("#dc-block",
+          { y: -12, opacity: 0, duration: 0.38, ease: "power2.in" },
+          2.05
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s1-dreamcue"] = tl;
+      })();
+    </script>
+  </div>
+</template>

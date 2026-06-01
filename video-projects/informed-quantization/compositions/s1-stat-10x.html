@@ -1,0 +1,162 @@
+<template id="s1-stat-10x-template">
+  <div
+    data-composition-id="s1-stat-10x"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="1.8"
+  >
+    <div class="x10-anchor">
+      <div class="x10-card" id="x10-card">
+        <div class="x10-hero" id="x10-hero">
+          <span class="x10-num" id="x10-num">10</span><span class="x10-mul" id="x10-mul">×</span>
+        </div>
+        <div class="x10-rule" id="x10-rule"></div>
+        <div class="x10-sub" id="x10-sub">LLAMA ENERGY <span class="x10-arrow">↓</span></div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s1-stat-10x"] {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --tejas-canvas:    #0a0a09;
+        --tejas-surface:   #18181b;
+        --tejas-border:    #27272a;
+        --tejas-muted:     #71717a;
+        --tejas-soft:      #d4d4d8;
+        --tejas-paper:     #fafaf6;
+        --tejas-border-strong: #3f3f46;
+        font-family: "Geist", "Inter", sans-serif;
+      }
+      [data-composition-id="s1-stat-10x"] .x10-anchor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 320px;
+        display: flex;
+        justify-content: center;
+      }
+      [data-composition-id="s1-stat-10x"] .x10-card {
+        background: rgba(24, 24, 27, 0.92);
+        border: 1.5px solid var(--tejas-border);
+        border-radius: 18px;
+        padding: 28px 70px 28px;
+        backdrop-filter: blur(14px) saturate(1.1);
+        -webkit-backdrop-filter: blur(14px) saturate(1.1);
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 rgba(250, 250, 246, 0.05);
+        text-align: center;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s1-stat-10x"] .x10-hero {
+        font-weight: 800;
+        font-size: 220px;
+        letter-spacing: -0.05em;
+        color: var(--tejas-paper);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        text-shadow: 0 0 50px rgba(250, 250, 246, 0.16);
+      }
+      [data-composition-id="s1-stat-10x"] .x10-num {
+        display: inline-block;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s1-stat-10x"] .x10-mul {
+        display: inline-block;
+        opacity: 0;
+        margin-left: -6px;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s1-stat-10x"] .x10-rule {
+        width: 200px;
+        height: 1px;
+        background: var(--tejas-border-strong);
+        margin: 14px auto 14px;
+        transform: scaleX(0);
+        transform-origin: left center;
+        will-change: transform;
+      }
+      [data-composition-id="s1-stat-10x"] .x10-sub {
+        font-family: "Geist Mono", "SF Mono", ui-monospace, monospace;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        color: var(--tejas-muted);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      [data-composition-id="s1-stat-10x"] .x10-arrow {
+        color: var(--tejas-paper);
+        margin-left: 4px;
+        font-weight: 700;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT_DURATION = 1.8;
+        const tl = gsap.timeline({ paused: true });
+
+        // === Card frame slides in (0.00 → 0.32) ===
+        tl.fromTo("#x10-card",
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.32, ease: "back.out(1.3)" },
+          0.00
+        );
+
+        // === 10 digit slams in (0.10 → 0.42) ===
+        tl.fromTo("#x10-num",
+          { scale: 1.4, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.4)" },
+          0.10
+        );
+
+        // === × glyph slides in (0.30 → 0.54) ===
+        tl.fromTo("#x10-mul",
+          { x: 14, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.24, ease: "back.out(1.3)" },
+          0.30
+        );
+
+        // === Rule draws (0.40) ===
+        tl.fromTo("#x10-rule",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.28, ease: "expo.out" },
+          0.40
+        );
+
+        // === Subtitle (0.55 → 0.75) ===
+        tl.fromTo("#x10-sub",
+          { y: 6, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.20, ease: "power2.out" },
+          0.55
+        );
+
+        // === Audio "10×" lands at global 8.83 = local 1.13 — pulse hero ===
+        tl.to("#x10-hero",
+          { scale: 1.04, duration: 0.16, ease: "back.out(1.5)", yoyo: true, repeat: 1 },
+          1.13
+        );
+
+        // === Exit (1.42 → 1.75) — must be gone by 1.70 to clear before S2 audio at global 9.40 = local 1.70 ===
+        tl.to("#x10-card",
+          { y: -10, opacity: 0, duration: 0.32, ease: "power2.in" },
+          1.42
+        );
+
+        // Anchor — Law 10
+        tl.to({}, { duration: SLOT_DURATION }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s1-stat-10x"] = tl;
+      })();
+    </script>
+  </div>
+</template>
